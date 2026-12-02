@@ -31,7 +31,10 @@ def page(lang, title, desc, body, depth, alt_href, canonical):
 <meta property="og:type" content="website">
 <link rel="canonical" href="{SITE['url']}{canonical}">
 <link rel="alternate" hreflang="{other}" href="{alt_href}">
-<link rel="icon" href="{pre}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{pre}assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="{pre}assets/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="{pre}assets/apple-touch-icon.png">
+<meta property="og:image" content="{SITE['url']}assets/icon-512.png">
 {FONTS}
 <link rel="stylesheet" href="{pre}assets/style.css">
 </head>
