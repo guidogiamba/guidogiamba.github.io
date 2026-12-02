@@ -5,6 +5,7 @@ from content import SITE, UI, HOW, EXPERIENCE, SKILLS, EDUCATION, LANGS, WRITING
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 import hashlib
+LOGOS = {"itti": "itti.png", "Etermax": "etermax.svg", "UADE": "uade.png"}  # Neuronal: no public logo found, shows a monogram
 CSS_V = hashlib.sha1(open(os.path.join(ROOT, "assets", "style.css"), "rb").read()).hexdigest()[:8]  # cache busting
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap">'
 ANCHORS = ["work", "writing", "how", "experience", "contact"]
@@ -94,7 +95,12 @@ def home(lang):
         f'<a class="row" href="work/{c["slug"]}.html"><span class="row-t">{c[lang]["title"]}</span><span class="row-m">{meta_line(c)}</span><span class="row-d">{c[lang]["summary"]}</span><span class="arrow">→</span></a>'
         for c in CASES if not c["featured"])
     how = "".join(f'<div class="how"><span class="num">{i:02d}</span><h3>{h}</h3><p>{p}</p></div>' for i, (h, p) in enumerate(HOW[lang], 1))
-    exp = "".join(f'<div class="exp"><span class="yrs">{y}</span><div><h3>{r}</h3><p class="co">{co}</p></div><p>{d}</p></div>' for y, r, co, d in EXPERIENCE[lang])
+    apre = "" if lang == "en" else "../"
+    def logo(co):
+        f = next((v for k, v in LOGOS.items() if co.startswith(k)), None)
+        inner = f'<img src="{apre}assets/logos/{f}" alt="">' if f else f'<span>{co[0]}</span>'
+        return f'<span class="logo">{inner}</span>'
+    exp = "".join(f'<div class="exp"><span class="yrs">{y}</span><div class="who">{logo(co)}<div><h3>{r}</h3><p class="co">{co}</p></div></div><p>{d}</p></div>' for y, r, co, d in EXPERIENCE[lang])
     lst = lambda xs: "<ul>" + "".join(f"<li>{x}</li>" for x in xs) + "</ul>"
     feat_w = "".join(
         f'<a class="piece" href="{pick(w["url"], lang)}" target="_blank" rel="noopener"><p class="eyebrow">{w["outlet"]}</p>'
