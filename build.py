@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Builds the static portfolio from content.py. Run: python3 build.py"""
 import html, os
-from content import SITE, UI, HOW, EXPERIENCE, SKILLS, EDUCATION, LANGS, WRITING, CASES
+from content import SITE, UI, HOW, EXPERIENCE, SKILLS, EDUCATION, LANGS, WRITING, WRITING_LEAD, CASES
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap">'
-ANCHORS = ["work", "how", "experience", "writing", "contact"]
+ANCHORS = ["work", "writing", "how", "experience", "contact"]
 
 
 def pick(s, lang):
@@ -94,10 +94,14 @@ def home(lang):
     how = "".join(f'<div class="how"><span class="num">{i:02d}</span><h3>{h}</h3><p>{p}</p></div>' for i, (h, p) in enumerate(HOW[lang], 1))
     exp = "".join(f'<div class="exp"><span class="yrs">{y}</span><div><h3>{r}</h3><p class="co">{co}</p></div><p>{d}</p></div>' for y, r, co, d in EXPERIENCE[lang])
     lst = lambda xs: "<ul>" + "".join(f"<li>{x}</li>" for x in xs) + "</ul>"
+    feat_w = "".join(
+        f'<a class="piece" href="{w["url"]}" target="_blank" rel="noopener"><p class="eyebrow">{w["outlet"]}</p>'
+        f'<h3>“{w["title"]}”</h3><p>{pick(w["desc"], lang)}</p><span class="more">{t["read"]} ↗</span></a>'
+        for w in WRITING["featured"])
     jour = ""
     for w in WRITING["journalism"]:
-        links = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{pick(l, lang)} ↗</a></li>' for l, u in w["links"])
-        jour += f'<div class="pub"><p class="eyebrow">{pick(w["years"], lang)}</p><h3>{w["outlet"]}</h3><p>{pick(w["desc"], lang)}</p>{"<ul class=links>"+links+"</ul>" if links else ""}</div>'
+        links = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{pick(l, lang)} ↗</a></li>' for l, u in w["links"] if "421.news/author" in u)
+        jour += f'<div class="col"><p class="eyebrow">{pick(w["years"], lang)}</p><h3>{w["outlet"]}</h3><p>{pick(w["desc"], lang)}</p>{"<ul class=links>"+links+"</ul>" if links else ""}</div>'
     acad = "".join(f'<li>{pick(a, lang)}</li>' for a, _ in WRITING["academic"])
     hero_p = "".join(f"<p>{p}</p>" for p in t["hero_p"])
     body = f"""{header(lang, depth, alt, homehref)}
@@ -107,7 +111,7 @@ def home(lang):
 <p class="role-title">{t['title']}</p>
 <h1>{t['hero_h']}</h1>
 <div class="hero-p">{hero_p}</div>
-<div class="btns"><a class="btn" href="#work">{t['cta_work']}</a><a class="btn ghost" href="{SITE['linkedin']}" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+<div class="btns"><a class="btn" href="#work">{t['cta_work']}</a><a class="btn ghost" href="#writing">{t['cta_writing']}</a><a class="btn ghost" href="{SITE['linkedin']}" target="_blank" rel="noopener">LinkedIn ↗</a></div>
 </section>
 
 <section id="work" class="wrap sec">
@@ -115,6 +119,17 @@ def home(lang):
 <div class="cards">{feats}</div>
 <h2 class="sub-h">{t['other_h']}</h2>
 <div class="rows">{others}</div>
+</section>
+
+<section id="writing" class="writing">
+<div class="wrap">
+<div class="sec-h"><p class="eyebrow">{t['writing_h']}</p><h2 class="lead">{WRITING_LEAD[lang]}</h2><p>{t['writing_sub']}</p></div>
+<div class="pieces">{feat_w}</div>
+<h3 class="mini-h">{t['columns']}</h3>
+<div class="cols">{jour}</div>
+<h3 class="mini-h">{t['academic']}</h3>
+<ul class="acad">{acad}</ul>
+</div>
 </section>
 
 <section id="how" class="wrap sec">
@@ -132,13 +147,6 @@ def home(lang):
 </div>
 </section>
 
-<section id="writing" class="wrap sec">
-<div class="sec-h"><h2>{t['writing_h']}</h2><p>{t['writing_sub']}</p></div>
-<h3 class="mini-h">{t['journalism']}</h3>
-<div class="pubs">{jour}</div>
-<h3 class="mini-h">{t['academic']}</h3>
-<ul class="acad">{acad}</ul>
-</section>
 
 <section id="contact" class="contact">
 <div class="wrap">

@@ -10,7 +10,7 @@ SITE = {
 
 UI = {
     "en": {
-        "nav": ["Work", "How I work", "Experience", "Writing", "Contact"],
+        "nav": ["Work", "Writing", "How I work", "Experience", "Contact"],
         "lang_switch": "Español",
         "location": "Buenos Aires · Remote or hybrid",
         "title": "UX Researcher & Designer",
@@ -20,6 +20,9 @@ UI = {
             "Before UX I worked in data analysis and wrote about technology and video games for the press, so I care as much about the numbers as about the words on the screen.",
         ],
         "cta_work": "See projects",
+        "cta_writing": "Read my writing",
+        "read": "Read (in Spanish)",
+        "columns": "Columns and contributions",
         "featured_h": "Featured projects",
         "featured_sub": "Case studies told end to end",
         "case_cta": "Read case",
@@ -42,7 +45,7 @@ UI = {
         "role": "Role", "company": "Company", "year": "Year", "focus": "Focus",
     },
     "es": {
-        "nav": ["Proyectos", "Cómo trabajo", "Experiencia", "Escritura", "Contacto"],
+        "nav": ["Proyectos", "Escritura", "Cómo trabajo", "Experiencia", "Contacto"],
         "lang_switch": "English",
         "location": "Buenos Aires · Remoto o híbrido",
         "title": "UX Researcher & Designer",
@@ -52,6 +55,9 @@ UI = {
             "Antes de UX trabajé en análisis de datos y escribí sobre tecnología y videojuegos en medios, así que me importan tanto los números como las palabras en la pantalla.",
         ],
         "cta_work": "Ver proyectos",
+        "cta_writing": "Leer mis notas",
+        "read": "Leer nota",
+        "columns": "Columnas y colaboraciones",
         "featured_h": "Proyectos destacados",
         "featured_sub": "Casos contados de punta a punta",
         "case_cta": "Ver caso",
@@ -147,6 +153,19 @@ WRITING = {
         ("“Speedruns como meta-videojuegos” (2020). Essay on speedrunning communities, Ludorama.|“Speedruns como meta-videojuegos” (2020). Ensayo sobre las comunidades de speedrunning, Ludorama.", None),
         ("“Hacia una algoritmización de los sentimientos” (2016). Talk at the Congreso Internacional de Humanidades Digitales, Buenos Aires.|“Hacia una algoritmización de los sentimientos” (2016). Ponencia en el Congreso Internacional de Humanidades Digitales, Buenos Aires.", None),
     ],
+}
+
+WRITING["featured"] = [
+    {"outlet": "Revista Anfibia · 2020", "title": "Coscu, el Señor Twitch",
+     "desc": "Long-form chronicle on Argentina's biggest streamer and how Twitch became a scene.|Crónica larga sobre el streamer más grande de Argentina y cómo Twitch se volvió una escena.",
+     "url": "https://www.revistaanfibia.com/coscu-el-senor-twitch/"},
+    {"outlet": "Revista 421 · 2026", "title": "GTA VI: claves de un lanzamiento que ya es historia",
+     "desc": "An analysis of the GTA VI launch, co-written with Julio Alonso.|Un análisis del lanzamiento de GTA VI, escrito con Julio Alonso.",
+     "url": "https://www.421.news/es/gta-vi-claves-de-un-lanzamiento-que-ya-es-historia/"},
+]
+WRITING_LEAD = {
+    "en": "Published in Revista Anfibia, Infobae, Revista 421 and Revista USERS.",
+    "es": "Publicado en Revista Anfibia, Infobae, Revista 421 y Revista USERS.",
 }
 
 FIGMA = "https://www.figma.com/design/EJSFtQACvGCfV3qEGOC5gG/Guido%E2%80%99s-UX-Portfolio"
