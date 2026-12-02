@@ -158,11 +158,12 @@ CASES = [
   "company": "ueno bank", "year": "2025",
   "en": {
    "title": "End-of-year Wrapped",
-   "role": "Content & UX design",
+   "role": "Content design & storytelling",
    "summary": "A year-in-review flow that turned each client's account activity into a story worth opening, and ended in a product offer that fit them.",
    "outcome": "1.5M users reached · 60% completion · 10% activated new products",
    "tags": ["Content design", "Narrative design", "Gamification"],
    "blocks": [
+    ("p", "<b>My role:</b> main content designer. I owned the storytelling end to end: the narrative, the script and the copy for every screen, working with design, product and the teams that owned the data."),
     ("p", "ueno bank wanted its own version of Spotify Wrapped: a recap of the user's 2025 in a fun, shareable format. The business goal went further than nostalgia. By the end of the experience, the flow had to lead users toward activating banking products."),
     ("h", "Benchmarking"),
     ("p", "We studied how other products package a year into a story: several years of Spotify Wrapped, WhatsApp, YouTube and Apple Music, plus Mercado Libre's seasonal campaigns for visual metaphors. ueno bank's previous Wrapped was the internal baseline for what to keep and what to improve."),
@@ -171,7 +172,7 @@ CASES = [
     ("ul", [
       "<b>Data as cultural meaning.</b> Savings became local equivalences (asado, tatakuas, Albirroja jerseys) so abstract numbers felt tangible.",
       "<b>Surprise and FOMO, on purpose.</b> Moments of “you missed out on…” alternated with “did you know you already have…” to keep the rhythm varied.",
-      "<b>Bias-aware copy.</b> I led the team's discussion on loss aversion, social proof and anchoring, and flagged where a line could become manipulative.",
+      "<b>Bias-aware copy.</b> I brought loss aversion, social proof and anchoring into the team's discussion, and flagged where a line could become manipulative.",
       "<b>A goal as a cross-sell bridge.</b> The flow closed with users picking a goal for next year, which led into a product offer that matched their profile.",
     ]),
     ("h", "From user flow to final design"),
@@ -186,11 +187,12 @@ CASES = [
   },
   "es": {
    "title": "Wrapped de fin de año",
-   "role": "Contenido y diseño UX",
+   "role": "Content design y storytelling",
    "summary": "Un resumen del año que convirtió la actividad de cada cuenta en una historia que dan ganas de abrir, y que terminaba en una oferta de producto a medida.",
    "outcome": "1,5M de usuarios · 60% de completitud · 10% activó productos nuevos",
    "tags": ["Content design", "Diseño narrativo", "Gamificación"],
    "blocks": [
+    ("p", "<b>Mi rol:</b> content designer principal. Llevé adelante todo el storytelling: la narrativa, el guion y el copy de cada pantalla, junto con diseño, producto y los equipos dueños de los datos."),
     ("p", "ueno bank quería su propio Spotify Wrapped: un resumen del 2025 de cada usuario, divertido y para compartir. El objetivo de negocio iba más allá de la nostalgia: al final de la experiencia, el flujo tenía que llevar a activar productos del banco."),
     ("h", "Benchmarking"),
     ("p", "Analizamos cómo otros productos cuentan un año: varias ediciones de Spotify Wrapped, WhatsApp, YouTube y Apple Music, más las campañas de temporada de Mercado Libre para buscar metáforas visuales. El Wrapped anterior de ueno bank fue la base interna para decidir qué mantener y qué mejorar."),
@@ -199,7 +201,7 @@ CASES = [
     ("ul", [
       "<b>Datos con sentido cultural.</b> Los ahorros se tradujeron en equivalencias locales (asado, tatakuas, camisetas de la Albirroja) para que los números se sintieran concretos.",
       "<b>Sorpresa y FOMO, a propósito.</b> Momentos de “te perdiste…” alternados con “¿sabías que ya tenés…?” para variar el ritmo.",
-      "<b>Copy consciente de los sesgos.</b> Lideré la discusión del equipo sobre aversión a la pérdida, prueba social y anclaje, y marqué dónde una frase podía volverse manipuladora.",
+      "<b>Copy consciente de los sesgos.</b> Llevé a la discusión del equipo la aversión a la pérdida, la prueba social y el anclaje, y marqué dónde una frase podía volverse manipuladora.",
       "<b>Una meta como puente al cross-sell.</b> El flujo cerraba con el usuario eligiendo una meta para el año siguiente, que llevaba a una oferta de producto acorde a su perfil.",
     ]),
     ("h", "Del flujo al diseño final"),
@@ -292,7 +294,7 @@ CASES = [
    "title": "Rebuilding the home for scale",
    "role": "UX design & content",
    "summary": "The app's home had no room left for new products. I rebuilt its hierarchy, a banner system and a reminders module so it could grow with the roadmap.",
-   "outcome": "A modular home built to absorb products that didn't exist yet",
+   "outcome": "Scope: the app's main screen for every client, B2C and B2B, from hierarchy and navigation to banners, reminders and copy",
    "tags": ["Information architecture", "Content design", "Design systems"],
    "blocks": [
     ("p", "ueno bank's home had hit a structural ceiling. The bank kept launching products, but there was no banner inventory, no promotional space and no consistent way to show a new offer to the right user. The main activation surface had become a bottleneck."),
@@ -318,7 +320,7 @@ CASES = [
    "title": "Rediseño de la home para escalar",
    "role": "Diseño UX y contenido",
    "summary": "La home de la app ya no tenía lugar para productos nuevos. Rehíce su jerarquía, un sistema de banners y un módulo de recordatorios para que crezca con el roadmap.",
-   "outcome": "Una home modular, pensada para productos que todavía no existían",
+   "outcome": "Alcance: la pantalla principal de la app para todos los clientes, B2C y B2B, de la jerarquía y la navegación a los banners, los recordatorios y el copy",
    "tags": ["Arquitectura de información", "Content design", "Design systems"],
    "blocks": [
     ("p", "La home de ueno bank había llegado a un techo estructural. El banco seguía lanzando productos, pero no había inventario de banners, ni espacio promocional, ni una forma consistente de mostrar una oferta nueva al usuario indicado. La principal superficie de activación se había vuelto un cuello de botella."),
@@ -348,7 +350,7 @@ CASES = [
    "title": "Purchase confidence for the Trivia Pass",
    "role": "UX research & content",
    "summary": "Interviews showed that players who wanted the pass hesitated at checkout. Two timers with no hierarchy were the reason.",
-   "outcome": "From two competing timers to one clear season",
+   "outcome": "Players hesitated because two timers had no hierarchy",
    "tags": ["Interviews", "Content design", "Conversion"],
    "blocks": [
     ("p", "The Trivia Pass is one of the game's main monetization offers. Qualitative research showed that even players interested in buying it hesitated at the moment of purchase. My goal was to find and fix the friction on the purchase screen."),
@@ -370,7 +372,7 @@ CASES = [
    "title": "Confianza de compra en el Trivia Pass",
    "role": "UX research y contenido",
    "summary": "Las entrevistas mostraron que los jugadores que querían el pase dudaban al pagar. La causa: dos temporizadores sin jerarquía.",
-   "outcome": "De dos temporizadores que competían a una temporada clara",
+   "outcome": "Los jugadores dudaban porque dos temporizadores no tenían jerarquía",
    "tags": ["Entrevistas", "Content design", "Conversión"],
    "blocks": [
     ("p", "El Trivia Pass es una de las principales ofertas de monetización del juego. La investigación cualitativa mostró que incluso los jugadores interesados dudaban en el momento de comprar. Mi objetivo fue encontrar y resolver la fricción de la pantalla de compra."),
@@ -566,3 +568,7 @@ CASES = [
   },
  },
 ]
+
+# Order of the featured cards (and of the "next project" chain). Others keep their order after these.
+_ORDER = ["user-persona", "trivia-pass", "wrapped", "home"]
+CASES.sort(key=lambda c: _ORDER.index(c["slug"]) if c["slug"] in _ORDER else len(_ORDER))
