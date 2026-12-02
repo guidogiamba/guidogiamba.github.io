@@ -51,7 +51,7 @@ def header(lang, depth, alt_href, home):
     links = "".join(f'<a href="{home}#{a}">{n}</a>' for a, n in zip(ANCHORS, t["nav"]))
     return f"""<header class="top"><div class="wrap top-in">
 <a class="brand" href="{home}" aria-label="Home"><img src="{pre}assets/face.png" alt="">Guido Giambartolomei</a>
-<nav class="nav">{links}<a class="lang" href="{alt_href}">{t['lang_switch']}</a></nav>
+<nav class="nav">{links}<a class="lang" href="{alt_href}">{t['lang_switch']}</a><a class="cv" href="{pre}assets/cv/Guido-Giambartolomei-CV-{lang.upper()}.pdf" target="_blank" rel="noopener">{t['cv']} ↓</a></nav>
 </div></header>"""
 
 
@@ -95,12 +95,12 @@ def home(lang):
     exp = "".join(f'<div class="exp"><span class="yrs">{y}</span><div><h3>{r}</h3><p class="co">{co}</p></div><p>{d}</p></div>' for y, r, co, d in EXPERIENCE[lang])
     lst = lambda xs: "<ul>" + "".join(f"<li>{x}</li>" for x in xs) + "</ul>"
     feat_w = "".join(
-        f'<a class="piece" href="{w["url"]}" target="_blank" rel="noopener"><p class="eyebrow">{w["outlet"]}</p>'
-        f'<h3>“{w["title"]}”</h3><p>{pick(w["desc"], lang)}</p><span class="more">{t["read"]} ↗</span></a>'
+        f'<a class="piece" href="{pick(w["url"], lang)}" target="_blank" rel="noopener"><p class="eyebrow">{w["outlet"]}</p>'
+        f'<h3>“{pick(w["title"], lang)}”</h3><p>{pick(w["desc"], lang)}</p><span class="more">{t["read"]} ↗</span></a>'
         for w in WRITING["featured"])
     jour = ""
     for w in WRITING["journalism"]:
-        links = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{pick(l, lang)} ↗</a></li>' for l, u in w["links"] if "421.news/author" in u)
+        links = "".join(f'<li><a href="{pick(u, lang)}" target="_blank" rel="noopener">{pick(l, lang)} ↗</a></li>' for l, u in w["links"] if "421.news/author" in u)
         jour += f'<div class="col"><p class="eyebrow">{pick(w["years"], lang)}</p><h3>{w["outlet"]}</h3><p>{pick(w["desc"], lang)}</p>{"<ul class=links>"+links+"</ul>" if links else ""}</div>'
     acad = "".join(f'<li>{pick(a, lang)}</li>' for a, _ in WRITING["academic"])
     hero_p = "".join(f"<p>{p}</p>" for p in t["hero_p"])

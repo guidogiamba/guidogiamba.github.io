@@ -21,7 +21,8 @@ UI = {
         ],
         "cta_work": "See projects",
         "cta_writing": "Read my writing",
-        "read": "Read (in Spanish)",
+        "read": "Read",
+        "cv": "CV",
         "columns": "Columns and contributions",
         "featured_h": "Featured projects",
         "featured_sub": "Case studies told end to end",
@@ -57,6 +58,7 @@ UI = {
         "cta_work": "Ver proyectos",
         "cta_writing": "Leer mis notas",
         "read": "Leer nota",
+        "cv": "CV",
         "columns": "Columnas y colaboraciones",
         "featured_h": "Proyectos destacados",
         "featured_sub": "Casos contados de punta a punta",
@@ -136,7 +138,7 @@ WRITING = {
     "journalism": [
         {"outlet": "Revista 421", "years": "2026 – present|2026 – presente",
          "desc": "Articles on video games and culture.|Notas sobre videojuegos y cultura.",
-         "links": [("GTA VI: claves de un lanzamiento que ya es historia (co-written with Julio Alonso)|GTA VI: claves de un lanzamiento que ya es historia (con Julio Alonso)", "https://www.421.news/es/gta-vi-claves-de-un-lanzamiento-que-ya-es-historia/"),
+         "links": [("GTA VI: keys of a launch that is already history (co-written with Julio Alonso)|GTA VI: claves de un lanzamiento que ya es historia (con Julio Alonso)", "https://www.421.news/en/gta-vi-keys-of-a-launch-that-is-already-history/|https://www.421.news/es/gta-vi-claves-de-un-lanzamiento-que-ya-es-historia/"),
                    ("All my articles|Todas mis notas", "https://www.421.news/author/guido-giambartolomei/")]},
         {"outlet": "Revista Anfibia", "years": "2020|2020",
          "desc": "Long-form piece on Argentina's top streamer and the Twitch scene.|Crónica larga sobre el streamer más grande de Argentina y la escena de Twitch.",
@@ -159,9 +161,9 @@ WRITING["featured"] = [
     {"outlet": "Revista Anfibia · 2020", "title": "Coscu, el Señor Twitch",
      "desc": "Long-form chronicle on Argentina's biggest streamer and how Twitch became a scene.|Crónica larga sobre el streamer más grande de Argentina y cómo Twitch se volvió una escena.",
      "url": "https://www.revistaanfibia.com/coscu-el-senor-twitch/"},
-    {"outlet": "Revista 421 · 2026", "title": "GTA VI: claves de un lanzamiento que ya es historia",
+    {"outlet": "Revista 421 · 2026", "title": "GTA VI: keys of a launch that is already history|GTA VI: claves de un lanzamiento que ya es historia",
      "desc": "An analysis of the GTA VI launch, co-written with Julio Alonso.|Un análisis del lanzamiento de GTA VI, escrito con Julio Alonso.",
-     "url": "https://www.421.news/es/gta-vi-claves-de-un-lanzamiento-que-ya-es-historia/"},
+     "url": "https://www.421.news/en/gta-vi-keys-of-a-launch-that-is-already-history/|https://www.421.news/es/gta-vi-claves-de-un-lanzamiento-que-ya-es-historia/"},
 ]
 WRITING_LEAD = {
     "en": "Published in Revista Anfibia, Infobae, Revista 421 and Revista USERS.",
