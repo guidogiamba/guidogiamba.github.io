@@ -5,7 +5,7 @@ from content import SITE, UI, HOW, EXPERIENCE, SKILLS, EDUCATION, LANGS, WRITING
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 import hashlib
-LOGOS = {"itti": "itti.png", "Etermax": "etermax.svg", "UADE": "uade.png"}  # Neuronal: no public logo found, shows a monogram
+LOGOS = {"itti": "itti.png", "Etermax": "etermax.svg", "UADE": "uade.png", "Neuronal": "neuronal.png"}
 CSS_V = hashlib.sha1(open(os.path.join(ROOT, "assets", "style.css"), "rb").read()).hexdigest()[:8]  # cache busting
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap">'
 ANCHORS = ["work", "writing", "how", "experience", "contact"]
@@ -120,6 +120,7 @@ def home(lang):
 <h1>{t['hero_h']}</h1>
 <div class="hero-p">{hero_p}</div>
 <div class="btns"><a class="btn" href="#work">{t['cta_work']}</a><a class="btn ghost" href="#writing">{t['cta_writing']}</a><a class="btn ghost" href="{SITE['linkedin']}" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+<div class="stats">{"".join(f'<div class="stat"><span class="stat-n">{n}</span><span class="stat-l">{l}</span></div>' for n, l in t["stats"])}</div>
 </section>
 
 <section id="work" class="wrap sec">
