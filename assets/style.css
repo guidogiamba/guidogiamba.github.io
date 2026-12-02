@@ -199,3 +199,9 @@ p { margin: 0 0 1em; }
 .hero-p, .lede { color: var(--ink); opacity: .82; }
 .sec-h p { font-size: 18px; }
 .writing .lead { font-weight: 700; }
+
+/* company logos in experience */
+.who { display: flex; gap: 14px; align-items: flex-start; }
+.logo { flex: none; width: 44px; height: 44px; border-radius: 10px; background: #FFFFFF; border: 1px solid var(--line); display: grid; place-items: center; overflow: hidden; }
+.logo img { max-width: 30px; max-height: 26px; width: auto; height: auto; }
+.logo span { font-family: var(--display); font-weight: 700; font-size: 20px; color: #1B1A1F; }
