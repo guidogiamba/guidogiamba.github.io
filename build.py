@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+"""Builds the static portfolio from content.py. Run: python3 build.py"""
+import html, os
+from content import SITE, UI, HOW, EXPERIENCE, SKILLS, EDUCATION, LANGS, WRITING, CASES
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap">'
+ANCHORS = ["work", "how", "experience", "writing", "contact"]
+
+
+def pick(s, lang):
+    """'english|español' -> the side for lang."""
+    if "|" not in s:
+        return s
+    en, es = s.split("|", 1)
+    return en if lang == "en" else es
+
+
+def page(lang, title, desc, body, depth, alt_href, canonical):
+    pre = "../" * depth
+    other = "es" if lang == "en" else "en"
+    return f"""<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:type" content="website">
+<link rel="canonical" href="{SITE['url']}{canonical}">
+<link rel="alternate" hreflang="{other}" href="{alt_href}">
+<link rel="icon" href="{pre}assets/favicon.svg" type="image/svg+xml">
+{FONTS}
+<link rel="stylesheet" href="{pre}assets/style.css">
+</head>
+<body>
+{body}
+</body>
+</html>
+"""
+
+
+def header(lang, depth, alt_href, home):
+    t = UI[lang]
+    pre = "../" * depth
+    links = "".join(f'<a href="{home}#{a}">{n}</a>' for a, n in zip(ANCHORS, t["nav"]))
+    return f"""<header class="top"><div class="wrap top-in">
+<a class="brand" href="{home}">Guido Giambartolomei</a>
+<nav class="nav">{links}<a class="lang" href="{alt_href}">{t['lang_switch']}</a></nav>
+</div></header>"""
+
+
+def footer(lang):
+    t = UI[lang]
+    return f'<footer class="foot"><div class="wrap"><span>© 2026 Guido Giambartolomei</span><span>{t["footer"]}</span></div></footer>'
+
+
+def meta_line(c):
+    return " · ".join(x for x in [c["company"], c["year"]] if x)
+
+
+def card(c, lang, pre):
+    d = c[lang]
+    t = UI[lang]
+    href = f"{pre}work/{c['slug']}.html"
+    img = f'<img src="{pre if lang=="en" else "../"}assets/img/{c["cover"]}" alt="" loading="lazy">' if c["cover"] else ""
+    outcome = f'<p class="outcome">{d["outcome"]}</p>' if d["outcome"] else ""
+    return f"""<a class="card" href="{href}">
+<div class="card-img">{img}</div>
+<div class="card-body">
+<p class="eyebrow">{meta_line(c)} · {d['role']}</p>
+<h3>{d['title']}</h3>
+<p>{d['summary']}</p>
+{outcome}
+<span class="more">{t['case_cta']} →</span>
+</div></a>"""
+
+
+def home(lang):
+    t = UI[lang]
+    depth = 0 if lang == "en" else 1
+    pre = "" if lang == "en" else ""  # work/ is relative to the language root
+    alt = "es/" if lang == "en" else "../"
+    homehref = "./"
+    feats = "".join(card(c, lang, pre) for c in CASES if c["featured"])
+    others = "".join(
+        f'<a class="row" href="work/{c["slug"]}.html"><span class="row-t">{c[lang]["title"]}</span><span class="row-m">{meta_line(c)}</span><span class="row-d">{c[lang]["summary"]}</span><span class="arrow">→</span></a>'
+        for c in CASES if not c["featured"])
+    how = "".join(f'<div class="how"><span class="num">{i:02d}</span><h3>{h}</h3><p>{p}</p></div>' for i, (h, p) in enumerate(HOW[lang], 1))
+    exp = "".join(f'<div class="exp"><span class="yrs">{y}</span><div><h3>{r}</h3><p class="co">{co}</p></div><p>{d}</p></div>' for y, r, co, d in EXPERIENCE[lang])
+    lst = lambda xs: "<ul>" + "".join(f"<li>{x}</li>" for x in xs) + "</ul>"
+    jour = ""
+    for w in WRITING["journalism"]:
+        links = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{pick(l, lang)} ↗</a></li>' for l, u in w["links"])
+        jour += f'<div class="pub"><p class="eyebrow">{pick(w["years"], lang)}</p><h3>{w["outlet"]}</h3><p>{pick(w["desc"], lang)}</p>{"<ul class=links>"+links+"</ul>" if links else ""}</div>'
+    acad = "".join(f'<li>{pick(a, lang)}</li>' for a, _ in WRITING["academic"])
+    hero_p = "".join(f"<p>{p}</p>" for p in t["hero_p"])
+    body = f"""{header(lang, depth, alt, homehref)}
+<main>
+<section class="hero wrap">
+<p class="eyebrow">{t['location']}</p>
+<p class="role-title">{t['title']}</p>
+<h1>{t['hero_h']}</h1>
+<div class="hero-p">{hero_p}</div>
+<div class="btns"><a class="btn" href="#work">{t['cta_work']}</a><a class="btn ghost" href="{SITE['linkedin']}" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</section>
+
+<section id="work" class="wrap sec">
+<div class="sec-h"><h2>{t['featured_h']}</h2><p>{t['featured_sub']}</p></div>
+<div class="cards">{feats}</div>
+<h2 class="sub-h">{t['other_h']}</h2>
+<div class="rows">{others}</div>
+</section>
+
+<section id="how" class="wrap sec">
+<div class="sec-h"><h2>{t['how_h']}</h2></div>
+<div class="hows">{how}</div>
+</section>
+
+<section id="experience" class="wrap sec">
+<div class="sec-h"><h2>{t['exp_h']}</h2></div>
+<div class="exps">{exp}</div>
+<div class="cols3">
+<div><h3 class="mini-h">{t['skills_h']}</h3>{lst(SKILLS[lang])}</div>
+<div><h3 class="mini-h">{t['edu_h']}</h3>{lst(EDUCATION[lang])}</div>
+<div><h3 class="mini-h">{t['lang_h']}</h3>{lst(LANGS[lang])}</div>
+</div>
+</section>
+
+<section id="writing" class="wrap sec">
+<div class="sec-h"><h2>{t['writing_h']}</h2><p>{t['writing_sub']}</p></div>
+<h3 class="mini-h">{t['journalism']}</h3>
+<div class="pubs">{jour}</div>
+<h3 class="mini-h">{t['academic']}</h3>
+<ul class="acad">{acad}</ul>
+</section>
+
+<section id="contact" class="contact">
+<div class="wrap">
+<h2>{t['contact_h']}</h2>
+<p>{t['contact_p']}</p>
+<div class="btns"><a class="btn" href="mailto:{SITE['email']}">{SITE['email']}</a><a class="btn ghost" href="{SITE['linkedin']}" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</div>
+</section>
+</main>
+{footer(lang)}"""
+    desc = t["hero_h"]
+    canonical = "" if lang == "en" else "es/"
+    alt_abs = SITE["url"] + ("es/" if lang == "en" else "")
+    return page(lang, f"Guido Giambartolomei · {t['title']}", desc, body, depth, alt_abs, canonical)
+
+
+def case_page(c, lang, nxt):
+    t = UI[lang]
+    d = c[lang]
+    depth = 1 if lang == "en" else 2
+    pre = "../" * depth
+    home_href = "../"
+    alt = f"../../work/{c['slug']}.html" if lang == "es" else f"../es/work/{c['slug']}.html"
+    out = []
+    for b in d["blocks"]:
+        k = b[0]
+        if k == "h":
+            out.append(f"<h2>{b[1]}</h2>")
+        elif k == "p":
+            out.append(f"<p>{b[1]}</p>")
+        elif k == "ul":
+            out.append("<ul>" + "".join(f"<li>{x}</li>" for x in b[1]) + "</ul>")
+        elif k == "quote":
+            out.append(f"<blockquote>{b[1]}</blockquote>")
+        elif k == "img":
+            cap = f"<figcaption>{b[2]}</figcaption>" if b[2] else ""
+            out.append(f'<figure><img src="{pre}assets/img/{b[1]}" alt="{html.escape(b[2])}" loading="lazy">{cap}</figure>')
+        elif k == "link":
+            out.append(f'<p><a class="btn ghost" href="{b[1]}" target="_blank" rel="noopener">{t[b[2]]} ↗</a></p>')
+    tags = "".join(f"<span class=tag>{x}</span>" for x in d["tags"])
+    cover = f'<figure class="cover"><img src="{pre}assets/img/{c["cover"]}" alt=""></figure>' if c["cover"] else ""
+    facts = [(t["company"], c["company"]), (t["role"], d["role"])]
+    if c["year"]:
+        facts.append((t["year"], c["year"]))
+    facts_html = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in facts)
+    outcome = f'<p class="outcome big">{d["outcome"]}</p>' if d["outcome"] else ""
+    body = f"""{header(lang, depth, alt, home_href)}
+<main class="case">
+<div class="wrap narrow">
+<a class="back" href="{home_href}#work">← {t['back']}</a>
+<h1>{d['title']}</h1>
+<p class="lede">{d['summary']}</p>
+<dl class="facts">{facts_html}</dl>
+<div class="tags">{tags}</div>
+{outcome}
+</div>
+<div class="wrap wide">{cover}</div>
+<article class="wrap narrow prose">
+{''.join(out)}
+</article>
+<div class="wrap narrow">
+<a class="next" href="{nxt['slug']}.html"><span class="eyebrow">{t['next']}</span><span class="next-t">{nxt[lang]['title']} →</span></a>
+</div>
+</main>
+{footer(lang)}"""
+    canonical = ("" if lang == "en" else "es/") + f"work/{c['slug']}.html"
+    alt_abs = SITE["url"] + ("es/" if lang == "en" else "") + f"work/{c['slug']}.html"
+    return page(lang, f"{d['title']} · Guido Giambartolomei", d["summary"], body, depth, alt_abs, canonical)
+
+
+def write(rel, s):
+    p = os.path.join(ROOT, rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(s)
+
+
+if __name__ == "__main__":
+    for lang, base in (("en", ""), ("es", "es/")):
+        write(base + "index.html", home(lang))
+        for i, c in enumerate(CASES):
+            write(f"{base}work/{c['slug']}.html", case_page(c, lang, CASES[(i + 1) % len(CASES)]))
+    print("built", 2 * (1 + len(CASES)), "pages")
