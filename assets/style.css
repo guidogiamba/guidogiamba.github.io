@@ -161,7 +161,7 @@ p { margin: 0 0 1em; }
   .sec { padding: 56px 16px; }
   .brand { font-size: 16px; }
   .nav { gap: 14px; font-size: 14px; }
-  .nav a:not(.lang) { display: none; }
+  .nav a:not(.lang):not(.cv) { display: none; }
 }
 .next .eyebrow { display: block; }
 
@@ -185,3 +185,6 @@ p { margin: 0 0 1em; }
 @media (prefers-color-scheme: dark) { :root { --accent-on-ink: #4A5FB5; } }
 @media (max-width: 860px) { .pieces { grid-template-columns: 1fr; } .cols { grid-template-columns: 1fr 1fr; } .writing { padding: 56px 0; } }
 @media (max-width: 520px) { .cols { grid-template-columns: 1fr; } }
+.nav .cv { color: var(--on-accent); background: var(--accent); padding: 5px 14px; border-radius: 999px; font-weight: 500; }
+.nav .cv:hover { color: var(--on-accent); filter: brightness(1.08); }
+.nav { align-items: center; }
