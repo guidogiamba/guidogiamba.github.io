@@ -50,7 +50,7 @@ def header(lang, depth, alt_href, home):
     pre = "../" * depth
     links = "".join(f'<a href="{home}#{a}">{n}</a>' for a, n in zip(ANCHORS, t["nav"]))
     return f"""<header class="top"><div class="wrap top-in">
-<a class="brand" href="{home}">Guido Giambartolomei</a>
+<a class="brand" href="{home}" aria-label="Home"><img src="{pre}assets/face.png" alt="">Guido Giambartolomei</a>
 <nav class="nav">{links}<a class="lang" href="{alt_href}">{t['lang_switch']}</a></nav>
 </div></header>"""
 
