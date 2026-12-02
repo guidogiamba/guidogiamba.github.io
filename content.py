@@ -17,7 +17,6 @@ UI = {
         "hero_h": "I find out how people understand and decide inside a product, then shape the flows that respond to it.",
         "hero_p": [
             "I'm Guido Giambartolomei, a UX researcher who also designs. I've worked on fintech and games at <b>itti (ueno bank)</b> and <b>Etermax (Trivia Crack, Word Crack)</b>, running mixed-methods research and turning it into flows, content and product decisions.",
-            "Before UX I worked in data analysis and wrote about technology and video games for the press, so I care as much about the numbers as about the words on the screen.",
         ],
         "cta_work": "See projects",
         "cta_writing": "Read my writing",
@@ -53,7 +52,6 @@ UI = {
         "hero_h": "Investigo cómo las personas entienden y deciden dentro de un producto, y diseño los flujos que responden a eso.",
         "hero_p": [
             "Soy Guido Giambartolomei, UX researcher que también diseña. Trabajé en fintech y videojuegos en <b>itti (ueno bank)</b> y <b>Etermax (Preguntados, Word Crack)</b>, con investigación de métodos mixtos que se convierte en flujos, contenido y decisiones de producto.",
-            "Antes de UX trabajé en análisis de datos y escribí sobre tecnología y videojuegos en medios, así que me importan tanto los números como las palabras en la pantalla.",
         ],
         "cta_work": "Ver proyectos",
         "cta_writing": "Leer mis notas",
