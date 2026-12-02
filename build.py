@@ -4,6 +4,8 @@ import html, os
 from content import SITE, UI, HOW, EXPERIENCE, SKILLS, EDUCATION, LANGS, WRITING, WRITING_LEAD, CASES
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+import hashlib
+CSS_V = hashlib.sha1(open(os.path.join(ROOT, "assets", "style.css"), "rb").read()).hexdigest()[:8]  # cache busting
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap">'
 ANCHORS = ["work", "writing", "how", "experience", "contact"]
 
@@ -36,7 +38,7 @@ def page(lang, title, desc, body, depth, alt_href, canonical):
 <link rel="apple-touch-icon" href="{pre}assets/apple-touch-icon.png">
 <meta property="og:image" content="{SITE['url']}assets/icon-512.png">
 {FONTS}
-<link rel="stylesheet" href="{pre}assets/style.css">
+<link rel="stylesheet" href="{pre}assets/style.css?v={CSS_V}">
 </head>
 <body>
 {body}
