@@ -8,7 +8,7 @@ import hashlib
 LOGOS = {"itti": "itti.png", "Etermax": "etermax.svg", "UADE": "uade.png", "Neuronal": "neuronal.png"}
 CSS_V = hashlib.sha1(open(os.path.join(ROOT, "assets", "style.css"), "rb").read()).hexdigest()[:8]  # cache busting
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap">'
-ANCHORS = ["work", "writing", "how", "experience", "contact"]
+ANCHORS = ["work", "writing", "experience", "contact"]
 
 
 def pick(s, lang):
@@ -94,7 +94,6 @@ def home(lang):
     others = "".join(
         f'<a class="row" href="work/{c["slug"]}.html"><span class="row-t">{c[lang]["title"]}</span><span class="row-m">{meta_line(c)}</span><span class="row-d">{c[lang]["summary"]}</span><span class="arrow">→</span></a>'
         for c in CASES if not c["featured"])
-    how = "".join(f'<div class="how"><span class="num">{i:02d}</span><h3>{h}</h3><p>{p}</p></div>' for i, (h, p) in enumerate(HOW[lang], 1))
     apre = "" if lang == "en" else "../"
     def logo(co):
         f = next((v for k, v in LOGOS.items() if co.startswith(k)), None)
@@ -116,8 +115,8 @@ def home(lang):
 <main>
 <section class="hero wrap">
 <p class="eyebrow">{t['location']}</p>
-<p class="role-title">{t['title']}</p>
 <h1>{t['hero_h']}</h1>
+<p class="hero-sub">{t['hero_sub']}</p>
 <div class="hero-p">{hero_p}</div>
 <div class="btns"><a class="btn" href="#work">{t['cta_work']}</a><a class="btn ghost" href="#writing">{t['cta_writing']}</a><a class="btn ghost" href="{SITE['linkedin']}" target="_blank" rel="noopener">LinkedIn ↗</a></div>
 <div class="stats">{"".join(f'<div class="stat"><span class="stat-n">{n}</span><span class="stat-l">{l}</span></div>' for n, l in t["stats"])}</div>
@@ -141,11 +140,6 @@ def home(lang):
 </div>
 </section>
 
-<section id="how" class="wrap sec">
-<div class="sec-h"><h2>{t['how_h']}</h2></div>
-<div class="hows">{how}</div>
-</section>
-
 <section id="experience" class="wrap sec">
 <div class="sec-h"><h2>{t['exp_h']}</h2></div>
 <div class="exps">{exp}</div>
@@ -166,7 +160,7 @@ def home(lang):
 </section>
 </main>
 {footer(lang)}"""
-    desc = t["hero_h"]
+    desc = t["hero_sub"]
     canonical = "" if lang == "en" else "es/"
     alt_abs = SITE["url"] + ("es/" if lang == "en" else "")
     return page(lang, f"Guido Giambartolomei · {t['title']}", desc, body, depth, alt_abs, canonical)

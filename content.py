@@ -10,16 +10,17 @@ SITE = {
 
 UI = {
     "en": {
-        "nav": ["Work", "Writing", "How I work", "Experience", "Contact"],
+        "nav": ["Work", "Writing", "Experience", "Contact"],
         "lang_switch": "Español",
         "location": "Buenos Aires · Remote or hybrid",
         "title": "UX Researcher & Designer",
-        "hero_h": "I find out how people understand and decide inside a product, then shape the flows that respond to it.",
+        "hero_h": "Hi, I'm Guido, a UX researcher who also designs.",
+        "hero_sub": "I find out how people understand and decide inside a product, then shape the flows that respond to it.",
         "hero_p": [
-            "I'm Guido Giambartolomei, a UX researcher who also designs. I've worked on fintech and games at <b>itti (ueno bank)</b> and <b>Etermax (Trivia Crack, Word Crack)</b>, running mixed-methods research and turning it into flows, content and product decisions.",
+            "I've worked on fintech and games at <b>itti (ueno bank)</b> and <b>Etermax (Trivia Crack, Word Crack)</b>, running mixed-methods research and turning it into flows, content and product decisions.",
         ],
         "cta_work": "See projects",
-        "stats": [("4+", "years in UX: research, design and content"), ("7", "years working with research and data"), ("1.5M", "users reached by the Wrapped I scripted")],
+        "stats": [("4+", "years in UX: research, design and content"), ("7", "years working with research and data"), ("40+", "interviews with real users")],
         "cta_writing": "Read my writing",
         "read": "Read",
         "cv": "CV",
@@ -46,16 +47,17 @@ UI = {
         "role": "Role", "company": "Company", "year": "Year", "focus": "Focus",
     },
     "es": {
-        "nav": ["Proyectos", "Escritura", "Cómo trabajo", "Experiencia", "Contacto"],
+        "nav": ["Proyectos", "Escritura", "Experiencia", "Contacto"],
         "lang_switch": "English",
         "location": "Buenos Aires · Remoto o híbrido",
         "title": "UX Researcher & Designer",
-        "hero_h": "Investigo cómo las personas entienden y deciden dentro de un producto, y diseño los flujos que responden a eso.",
+        "hero_h": "Hola, soy Guido, UX researcher que también diseña.",
+        "hero_sub": "Investigo cómo las personas entienden y deciden dentro de un producto, y diseño los flujos que responden a eso.",
         "hero_p": [
-            "Soy Guido Giambartolomei, UX researcher que también diseña. Trabajé en fintech y videojuegos en <b>itti (ueno bank)</b> y <b>Etermax (Preguntados, Word Crack)</b>, con investigación de métodos mixtos que se convierte en flujos, contenido y decisiones de producto.",
+            "Trabajé en fintech y videojuegos en <b>itti (ueno bank)</b> y <b>Etermax (Preguntados, Word Crack)</b>, con investigación de métodos mixtos que se convierte en flujos, contenido y decisiones de producto.",
         ],
         "cta_work": "Ver proyectos",
-        "stats": [("+4", "años en UX: research, diseño y contenido"), ("7", "años trabajando con research y datos"), ("1,5M", "usuarios alcanzados por el Wrapped que guioné")],
+        "stats": [("+4", "años en UX: research, diseño y contenido"), ("7", "años trabajando con research y datos"), ("+40", "entrevistas con usuarios reales")],
         "cta_writing": "Leer mis notas",
         "read": "Leer nota",
         "cv": "CV",
