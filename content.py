@@ -12,6 +12,7 @@ UI = {
     "en": {
         "nav": ["Work", "Writing", "Experience", "Contact"],
         "lang_switch": "Español",
+        "blog": "Blog", "blog_h": "Blog", "blog_sub": "Shorter notes on research, games and products. Some in English, some in Spanish.", "blog_home": "From the blog", "blog_all": "All posts", "blog_back": "All posts", "blog_lang": {"en": "EN", "es": "ES"},
         "location": "Buenos Aires · Remote or hybrid",
         "title": "UX Researcher & Designer",
         "hero_h": "Hi, I'm Guido, a UX researcher who also designs.",
@@ -48,6 +49,7 @@ UI = {
     },
     "es": {
         "nav": ["Proyectos", "Escritura", "Experiencia", "Contacto"],
+        "blog": "Blog", "blog_h": "Blog", "blog_sub": "Notas más cortas sobre research, juegos y productos. Algunas en inglés, otras en español.", "blog_home": "Del blog", "blog_all": "Ver todas", "blog_back": "Todas las notas", "blog_lang": {"en": "EN", "es": "ES"},
         "lang_switch": "English",
         "location": "Buenos Aires · Remoto o híbrido",
         "title": "UX Researcher & Designer",
