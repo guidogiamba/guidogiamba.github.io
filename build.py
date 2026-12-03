@@ -4,6 +4,8 @@ import html, os
 from content import SITE, UI, HOW, EXPERIENCE, SKILLS, EDUCATION, LANGS, WRITING, WRITING_LEAD, CASES
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+from blog import load_posts, nice_date
+POSTS = load_posts()
 import hashlib
 LOGOS = {"itti": "itti.png", "Etermax": "etermax.svg", "UADE": "uade.png", "Neuronal": "neuronal.png"}
 CSS_V = hashlib.sha1(open(os.path.join(ROOT, "assets", "style.css"), "rb").read()).hexdigest()[:8]  # cache busting
@@ -51,7 +53,10 @@ def page(lang, title, desc, body, depth, alt_href, canonical):
 def header(lang, depth, alt_href, home):
     t = UI[lang]
     pre = "../" * depth
-    links = "".join(f'<a href="{home}#{a}">{n}</a>' for a, n in zip(ANCHORS, t["nav"]))
+    links = [f'<a href="{home}#{a}">{n}</a>' for a, n in zip(ANCHORS, t["nav"])]
+    if POSTS:
+        links.insert(2, f'<a href="{home}blog/">{t["blog"]}</a>')
+    links = "".join(links)
     return f"""<header class="top"><div class="wrap top-in">
 <a class="brand" href="{home}" aria-label="Home"><img src="{pre}assets/face.png" alt="">Guido Giambartolomei</a>
 <nav class="nav">{links}<a class="lang" href="{alt_href}">{t['lang_switch']}</a><a class="cv" href="{pre}assets/cv/Guido-Giambartolomei-CV-{lang.upper()}.pdf" target="_blank" rel="noopener">{t['cv']} ↓</a></nav>
@@ -139,7 +144,7 @@ def home(lang):
 <ul class="acad">{acad}</ul>
 </div>
 </section>
-
+{blog_home(lang)}
 <section id="experience" class="wrap sec">
 <div class="sec-h"><h2>{t['exp_h']}</h2></div>
 <div class="exps">{exp}</div>
@@ -164,6 +169,75 @@ def home(lang):
     canonical = "" if lang == "en" else "es/"
     alt_abs = SITE["url"] + ("es/" if lang == "en" else "")
     return page(lang, f"Guido Giambartolomei · {t['title']}", desc, body, depth, alt_abs, canonical)
+
+
+def post_row(p, lang, href):
+    t = UI[lang]
+    return (f'<a class="post-row" href="{href}"><span class="post-d">{nice_date(p["date"], lang)}</span>'
+            f'<span class="post-t">{html.escape(p["title"])} <span class="tag">{t["blog_lang"][p["lang"]]}</span></span>'
+            f'<span class="post-s">{html.escape(p["summary"])}</span><span class="arrow">→</span></a>')
+
+
+def blog_home(lang):
+    if not POSTS:
+        return ""
+    t = UI[lang]
+    rows = "".join(post_row(p, lang, f"blog/{p['slug']}.html") for p in POSTS[:3])
+    return f"""<section id="blog" class="wrap sec">
+<div class="sec-h split"><div><h2>{t['blog_home']}</h2><p>{t['blog_sub']}</p></div><a class="more" href="blog/">{t['blog_all']} →</a></div>
+<div class="posts">{rows}</div>
+</section>"""
+
+
+def blog_index(lang):
+    t = UI[lang]
+    depth = 1 if lang == "en" else 2
+    alt = "../es/blog/" if lang == "en" else "../../blog/"
+    rows = "".join(post_row(p, lang, f"{p['slug']}.html") for p in POSTS)
+    body = f"""{header(lang, depth, alt, "../")}
+<main class="case">
+<div class="wrap narrow">
+<h1>{t['blog_h']}</h1>
+<p class="lede">{t['blog_sub']}</p>
+<div class="posts">{rows}</div>
+</div>
+</main>
+{footer(lang)}"""
+    canonical = ("" if lang == "en" else "es/") + "blog/"
+    alt_abs = SITE["url"] + ("es/" if lang == "en" else "") + "blog/"
+    return page(lang, f"Blog · Guido Giambartolomei", t["blog_sub"], body, depth, alt_abs, canonical)
+
+
+def post_page(p, lang):
+    t = UI[lang]
+    depth = 1 if lang == "en" else 2
+    alt = f"../es/blog/{p['slug']}.html" if lang == "en" else f"../../blog/{p['slug']}.html"
+    body = f"""{header(lang, depth, alt, "../")}
+<main class="case">
+<div class="wrap narrow">
+<a class="back" href="./">← {t['blog_back']}</a>
+<p class="eyebrow">{nice_date(p['date'], lang)} · {t['blog_lang'][p['lang']]}</p>
+<h1>{html.escape(p['title'])}</h1>
+<p class="lede">{html.escape(p['summary'])}</p>
+</div>
+<article class="wrap narrow prose post" lang="{p['lang']}">
+{p['html']}
+</article>
+<div class="wrap narrow"><a class="next" href="./"><span class="eyebrow">Blog</span><span class="next-t">{t['blog_back']} →</span></a></div>
+</main>
+{footer(lang)}"""
+    canonical = ("" if lang == "en" else "es/") + f"blog/{p['slug']}.html"
+    alt_abs = SITE["url"] + ("es/" if lang == "en" else "") + f"blog/{p['slug']}.html"
+    return page(lang, f"{p['title']} · Guido Giambartolomei", p["summary"], body, depth, alt_abs, canonical)
+
+
+def rss():
+    items = "".join(
+        f"<item><title>{html.escape(p['title'])}</title><link>{SITE['url']}blog/{p['slug']}.html</link>"
+        f"<guid>{SITE['url']}blog/{p['slug']}.html</guid><pubDate>{p['date']}</pubDate>"
+        f"<description>{html.escape(p['summary'])}</description></item>" for p in POSTS)
+    return (f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Guido Giambartolomei · Blog</title>'
+            f"<link>{SITE['url']}blog/</link><description>Notes on research, games and products</description>{items}</channel></rss>\n")
 
 
 def case_page(c, lang, nxt):
@@ -232,4 +306,10 @@ if __name__ == "__main__":
         write(base + "index.html", home(lang))
         for i, c in enumerate(CASES):
             write(f"{base}work/{c['slug']}.html", case_page(c, lang, CASES[(i + 1) % len(CASES)]))
-    print("built", 2 * (1 + len(CASES)), "pages")
+        if POSTS:
+            write(base + "blog/index.html", blog_index(lang))
+            for p in POSTS:
+                write(f"{base}blog/{p['slug']}.html", post_page(p, lang))
+    if POSTS:
+        write("feed.xml", rss())
+    print("built", 2 * (1 + len(CASES) + (1 + len(POSTS) if POSTS else 0)), "pages")
