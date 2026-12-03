@@ -302,6 +302,11 @@ def write(rel, s):
 
 
 if __name__ == "__main__":
+    import shutil  # rebuild the blog from scratch so a deleted post also disappears from the site
+    for d in ("blog", "es/blog"):
+        shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
+    if os.path.exists(os.path.join(ROOT, "feed.xml")):
+        os.remove(os.path.join(ROOT, "feed.xml"))
     for lang, base in (("en", ""), ("es", "es/")):
         write(base + "index.html", home(lang))
         for i, c in enumerate(CASES):

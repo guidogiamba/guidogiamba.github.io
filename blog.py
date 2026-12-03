@@ -2,6 +2,8 @@
 import glob, html, os, re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+# Posts live in the job-search workspace so the candidate drops Markdown files there; "_" files are skipped.
+POSTS_DIR = os.path.join(os.path.dirname(ROOT), "ia-job-search", "documents", "blog")
 
 
 def _inline(s):
@@ -30,7 +32,9 @@ def md(text):
 
 def load_posts():
     posts = []
-    for path in glob.glob(os.path.join(ROOT, "blog", "*.md")):
+    for path in glob.glob(os.path.join(POSTS_DIR, "*.md")):
+        if os.path.basename(path).startswith("_"):
+            continue
         raw = open(path, encoding="utf-8").read()
         m = re.match(r"---\n(.*?)\n---\n(.*)", raw, re.S)
         if not m:
