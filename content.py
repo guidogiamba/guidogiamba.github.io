@@ -354,6 +354,7 @@ CASES = [
     ("h", "Announcing the change"),
     ("p", "A new home also has to be explained to the people who use it. I wrote the launch communications, and the first decision was about a word: users never see a “Home”. The section is called “Inicio”, so the message had to talk about a renewed experience in their app, not about a new home that, for them, doesn't exist."),
     ("p", "Each piece of the launch told one benefit in one line: shortcuts to send money and pay in a single step, a space that warns you about what's pending, and one view for the status of cards, loans and investments. Tests had shown that people look for benefits and their main operations first, so the copy led with that."),
+    ("img", "home-08.webp", "The walkthrough that introduced the new Inicio inside the app."),
     ("h", "Before and after"),
     ("img", "home-02.webp", "From a fixed, saturated layout to a modular structure."),
     ("p", "Elements that were already converting, like the personal loan CTA and the ueno+ benefits module, were kept on purpose. The new home gives every future launch a place to live and a format that fits its goal."),
@@ -383,6 +384,7 @@ CASES = [
     ("h", "Cómo contar el cambio"),
     ("p", "Una home nueva también hay que explicársela a quienes la usan. Escribí las comunicaciones del lanzamiento, y la primera decisión fue sobre una palabra: los usuarios nunca ven una “Home”. La sección se llama “Inicio”, así que el mensaje tenía que hablar de una experiencia renovada en su app, no de una home nueva que para ellos no existe."),
     ("p", "Cada pieza del lanzamiento contaba un beneficio en una línea: atajos para enviar plata y pagar en un solo paso, un espacio que te avisa los pendientes y una sola vista con el estado de tarjetas, préstamos e inversiones. Los testeos mostraban que la gente busca primero los beneficios y sus operaciones principales, así que el copy arrancaba por ahí."),
+    ("img", "home-08.webp", "El walkthrough que presentaba el nuevo Inicio dentro de la app."),
     ("h", "Antes y después"),
     ("img", "home-02.webp", "De un layout fijo y saturado a una estructura modular."),
     ("p", "Los elementos que ya convertían, como el CTA de préstamo personal y el módulo de beneficios de ueno+, se mantuvieron a propósito. La nueva home le da a cada lanzamiento futuro un lugar y un formato acorde a su objetivo."),
@@ -485,7 +487,7 @@ CASES = [
   },
  },
  {
-  "slug": "digital-signature", "featured": False, "cover": None,
+  "slug": "digital-signature", "featured": False, "cover": "signature-01.webp",
   "company": "ueno bank", "year": "2026",
   "en": {
    "title": "Signing the bank's contract from the app",
@@ -495,6 +497,7 @@ CASES = [
    "tags": ["UX design", "Content design", "Error states", "Fintech"],
    "blocks": [
     ("p", "At ueno bank, applying for a loan or a credit card required a signed “Contrato único”, a master contract that until then could only be signed in person. For clients with an offer waiting for them, the trip to a branch was an obstacle. The goal was to let them sign it from the app, with a code sent by SMS, without leaving the flow where they were applying."),
+    ("img", "signature-01.webp", "The happy path: entry, the code sent by SMS, a wrong code and the confirmation."),
     ("h", "Two entry points, one signature"),
     ("p", "The signature appeared inside two products, loans and credit cards, and the physical and digital contracts had to coexist for a while. The flow checked whether the person already had a signature in progress for another product, so nobody signed twice or got two different codes."),
     ("h", "Designing for what goes wrong"),
@@ -505,8 +508,10 @@ CASES = [
       "The signature is processing longer than expected, or times out.",
       "The digital path isn't possible for that person: a clear message pointing to the nearest branch, instead of a generic error.",
     ]),
+    ("img", "signature-02.webp", "Two states around it: the contract isn't ready yet, and the digital path isn't possible."),
     ("h", "Content for four moods"),
     ("p", "To write the value proposition, I mapped the four states of mind someone could arrive in: sceptical (“I came to do something else, why is it asking me to sign?”), irritated (“I never signed it because going to a branch is a hassle”), curious and, after signing, pleasantly surprised. Each explored message answered one of them: why we ask for it, what we do with their data and what it unlocks."),
+    ("img", "signature-03.webp", "Value proposition tests: from instructions to a promise of two minutes from home."),
     ("h", "Iterating after launch"),
     ("ul", [
       "Early in the rollout, a group of people received the code but didn't finish signing, and in some cases the signature wasn't saved. We designed a reminder, by push and inside the app, that explained what happened and let them request a new code.",
@@ -524,6 +529,7 @@ CASES = [
    "tags": ["UX design", "Content design", "Estados de error", "Fintech"],
    "blocks": [
     ("p", "En ueno bank, pedir un préstamo o una tarjeta de crédito exigía tener firmado el “Contrato único”, que hasta entonces solo se firmaba en persona. Para los clientes con una oferta esperándolos, ir a una sucursal era un obstáculo. El objetivo era que pudieran firmarlo desde la app, con un código por SMS, sin salir del flujo en el que estaban pidiendo el producto."),
+    ("img", "signature-01.webp", "El camino feliz: la entrada, el código por SMS, un código incorrecto y la confirmación."),
     ("h", "Dos puertas de entrada, una firma"),
     ("p", "La firma aparecía dentro de dos productos, préstamos y tarjetas de crédito, y por un tiempo tenían que convivir el contrato físico y el digital. El flujo chequeaba si la persona ya tenía una firma en curso por otro producto, para que nadie firmara dos veces ni recibiera dos códigos distintos."),
     ("h", "Diseñar para cuando algo sale mal"),
@@ -534,8 +540,10 @@ CASES = [
       "La firma tarda más de lo esperado en procesarse, o se corta.",
       "El camino digital no es posible para esa persona: un mensaje claro que la manda al local más cercano, en lugar de un error genérico.",
     ]),
+    ("img", "signature-02.webp", "Dos estados alrededor: el contrato todavía no está listo, y el camino digital no es posible."),
     ("h", "Contenido para cuatro estados de ánimo"),
     ("p", "Para escribir la propuesta de valor, mapeé los cuatro estados con los que alguien podía llegar: escéptico (“vine a hacer otra cosa, ¿por qué me pide una firma?”), irritado (“nunca lo firmé porque me da fiaca ir presencial”), curioso y, después de firmar, gratamente sorprendido. Cada mensaje explorado respondía a uno: por qué se lo pedimos, qué hacemos con sus datos y qué le destraba."),
+    ("img", "signature-03.webp", "Pruebas de propuesta de valor: de instrucciones a la promesa de dos minutos desde tu casa."),
     ("h", "Iterar después del lanzamiento"),
     ("ul", [
       "Al principio del rollout, un grupo de personas recibió el código pero no terminó de firmar, y en algunos casos la firma no se guardó. Diseñamos un recordatorio, por push y dentro de la app, que explicaba qué pasó y permitía pedir un código nuevo.",
