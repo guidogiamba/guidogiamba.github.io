@@ -15,7 +15,8 @@ UI = {
         "blog": "Blog", "blog_h": "Blog", "blog_sub": "Shorter notes on research, games and products. Some in English, some in Spanish.", "blog_home": "From the blog", "blog_all": "All posts", "blog_back": "All posts", "blog_lang": {"en": "EN", "es": "ES"},
         "location": "Buenos Aires · Remote or hybrid",
         "title": "UX Researcher & Designer",
-        "hero_h": "Hi, I'm Guido, a UX researcher who also designs.",
+        "hero_h": "Hi, I'm Guido Giambartolomei",
+        "hero_role": "UX researcher who also designs",
         "hero_sub": "I find out how people understand and decide inside a product, then shape the flows that respond to it.",
         "hero_p": [
             "I've worked on fintech and games at <b>itti (ueno bank)</b> and <b>Etermax (Trivia Crack, Word Crack)</b>, running mixed-methods research and turning it into flows, content and product decisions.",
@@ -54,7 +55,8 @@ UI = {
         "lang_switch": "English",
         "location": "Buenos Aires · Remoto o híbrido",
         "title": "UX Researcher & Designer",
-        "hero_h": "Hola, soy Guido, UX researcher que también diseña.",
+        "hero_h": "Hola, soy Guido Giambartolomei",
+        "hero_role": "UX researcher que también diseña",
         "hero_sub": "Investigo cómo las personas entienden y deciden dentro de un producto, y diseño los flujos que responden a eso.",
         "hero_p": [
             "Trabajé en fintech y videojuegos en <b>itti (ueno bank)</b> y <b>Etermax (Preguntados, Word Crack)</b>, con investigación de métodos mixtos que se convierte en flujos, contenido y decisiones de producto.",

@@ -120,14 +120,13 @@ def home(lang):
         links = "".join(f'<li><a href="{pick(u, lang)}" target="_blank" rel="noopener">{pick(l, lang)} ↗</a></li>' for l, u in w["links"] if "421.news/author" in u)
         jour += f'<div class="col"><p class="eyebrow">{pick(w["years"], lang)}</p><h3>{w["outlet"]}</h3><p>{pick(w["desc"], lang)}</p>{"<ul class=links>"+links+"</ul>" if links else ""}</div>'
     acad = "".join(f'<li>{pick(a, lang)}</li>' for a, _ in WRITING["academic"])
-    hero_p = "".join(f"<p>{p}</p>" for p in t["hero_p"])
     body = f"""{header(lang, depth, alt, homehref)}
 <main>
 <section class="hero wrap">
 <p class="eyebrow">{t['location']}</p>
 <h1>{t['hero_h']}</h1>
+<p class="hero-role">{t['hero_role']}</p>
 <p class="hero-sub">{t['hero_sub']}</p>
-<div class="hero-p">{hero_p}</div>
 <div class="btns"><a class="btn" href="#work">{t['cta_work']}</a><a class="btn ghost" href="#writing">{t['cta_writing']}</a><a class="btn ghost" href="{SITE['linkedin']}" target="_blank" rel="noopener">LinkedIn ↗</a></div>
 <div class="stats">{"".join(f'<div class="stat"><span class="stat-n">{n}</span><span class="stat-l">{l}</span></div>' for n, l in t["stats"])}</div>
 </section>
