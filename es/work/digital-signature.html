@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firmar el contrato del banco desde la app · Guido Giambartolomei</title>
+<meta name="description" content="Cada cliente necesitaba un contrato firmado para pedir un préstamo o una tarjeta de crédito, y solo se podía firmar en una sucursal. Este es el flujo para firmarlo desde la app, y todas las formas en que podía fallar.">
+<meta property="og:title" content="Firmar el contrato del banco desde la app · Guido Giambartolomei">
+<meta property="og:description" content="Cada cliente necesitaba un contrato firmado para pedir un préstamo o una tarjeta de crédito, y solo se podía firmar en una sucursal. Este es el flujo para firmarlo desde la app, y todas las formas en que podía fallar.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://guidogiamba.github.io/es/work/digital-signature.html">
+<link rel="alternate" hreflang="en" href="https://guidogiamba.github.io/work/digital-signature.html">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../../assets/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:image" content="https://guidogiamba.github.io/assets/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=dc387e99">
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+<a class="brand" href="../" aria-label="Home"><img src="../../assets/face.png" alt="">Guido Giambartolomei</a>
+<nav class="nav"><a href="../#work">Proyectos</a><a href="../#writing">Escritura</a><a href="../#experience">Experiencia</a><a href="../#contact">Contacto</a><a class="lang" href="../../work/digital-signature.html">English</a><a class="cv" href="../../assets/cv/Guido-Giambartolomei-CV-ES.pdf" target="_blank" rel="noopener">CV ↓</a></nav>
+</div></header>
+<main class="case">
+<div class="wrap narrow">
+<a class="back" href="../#work">← Todos los proyectos</a>
+<h1>Firmar el contrato del banco desde la app</h1>
+<p class="lede">Cada cliente necesitaba un contrato firmado para pedir un préstamo o una tarjeta de crédito, y solo se podía firmar en una sucursal. Este es el flujo para firmarlo desde la app, y todas las formas en que podía fallar.</p>
+<dl class="facts"><div><dt>Empresa</dt><dd>ueno bank</dd></div><div><dt>Rol</dt><dd>UX design y contenido</dd></div><div><dt>Año</dt><dd>2026</dd></div></dl>
+<div class="tags"><span class=tag>UX design</span><span class=tag>Content design</span><span class=tag>Estados de error</span><span class=tag>Fintech</span></div>
+<p class="outcome big">De ir a una sucursal a un código por SMS, con una salida clara para cada error</p>
+</div>
+<div class="wrap wide"></div>
+<article class="wrap narrow prose">
+<p>En ueno bank, pedir un préstamo o una tarjeta de crédito exigía tener firmado el “Contrato único”, que hasta entonces solo se firmaba en persona. Para los clientes con una oferta esperándolos, ir a una sucursal era un obstáculo. El objetivo era que pudieran firmarlo desde la app, con un código por SMS, sin salir del flujo en el que estaban pidiendo el producto.</p><h2>Dos puertas de entrada, una firma</h2><p>La firma aparecía dentro de dos productos, préstamos y tarjetas de crédito, y por un tiempo tenían que convivir el contrato físico y el digital. El flujo chequeaba si la persona ya tenía una firma en curso por otro producto, para que nadie firmara dos veces ni recibiera dos códigos distintos.</p><h2>Diseñar para cuando algo sale mal</h2><p>La mayor parte del trabajo estuvo en los estados alrededor del camino feliz. Cada uno tuvo su pantalla y su copy:</p><ul><li>El contrato todavía no está listo: le avisamos que le vamos a avisar cuando pueda firmarlo.</li><li>El SMS no llega: reenvío con cuenta regresiva, el mismo patrón que la gente ya conocía de los códigos de un solo uso.</li><li>La firma tarda más de lo esperado en procesarse, o se corta.</li><li>El camino digital no es posible para esa persona: un mensaje claro que la manda al local más cercano, en lugar de un error genérico.</li></ul><h2>Contenido para cuatro estados de ánimo</h2><p>Para escribir la propuesta de valor, mapeamos los cuatro estados con los que alguien podía llegar: escéptico (“vine a hacer otra cosa, ¿por qué me pide una firma?”), irritado (“nunca lo firmé porque me da fiaca ir presencial”), curioso y, después de firmar, gratamente sorprendido. Cada mensaje explorado respondía a uno: por qué se lo pedimos, qué hacemos con sus datos y qué le destraba.</p><h2>Iterar después del lanzamiento</h2><ul><li>Al principio del rollout, un grupo de personas recibió el código pero no terminó de firmar, y en algunos casos la firma no se guardó. Diseñamos un recordatorio, por push y dentro de la app, que explicaba qué pasó y permitía pedir un código nuevo.</li><li>Una versión posterior sumó validación de identidad con una videoselfie antes de firmar.</li><li>Después el flujo se hizo genérico, para que el mismo patrón sirviera para firmar cualquier documento, y los contratos firmados pasaron a tener su lugar en el perfil.</li></ul><p>Algunas mejoras que diseñamos para la primera versión no se llegaron a desarrollar. Siguen en el archivo, y también son parte de la historia.</p>
+</article>
+<div class="wrap narrow">
+<a class="next" href="preguntados-redesign.html"><span class="eyebrow">Siguiente proyecto</span><span class="next-t">Research del rediseño de Preguntados, iteración por iteración →</span></a>
+</div>
+</main>
+<footer class="foot"><div class="wrap"><span>© 2026 Guido Giambartolomei</span><span>Las marcas e imágenes de los proyectos pertenecen a sus respectivos dueños.</span></div></footer>
+</body>
+</html>
