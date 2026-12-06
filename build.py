@@ -6,7 +6,7 @@ from content import SITE, UI, HOW, EXPERIENCE, SKILLS, EDUCATION, LANGS, WRITING
 ROOT = os.path.dirname(os.path.abspath(__file__))
 from blog import load_posts, nice_date
 POSTS = load_posts()
-from explore import explore_body
+from explore import theme_decks
 import hashlib
 LOGOS = {"itti": "itti.png", "Etermax": "etermax.svg", "UADE": "uade.png", "Neuronal": "neuronal.png"}
 CSS_V = hashlib.sha1(open(os.path.join(ROOT, "assets", "style.css"), "rb").read()).hexdigest()[:8]  # cache busting
@@ -135,8 +135,8 @@ def home(lang):
 <section id="work" class="wrap sec">
 <div class="sec-h"><h2>{t['featured_h']}</h2><p>{t['featured_sub']}</p></div>
 <div class="cards">{feats}</div>
-<h2 class="sub-h">{t['other_h']}</h2>
-<div class="rows">{others}</div>
+<div class="sec-h by-theme"><h2 class="sub-h">{t['theme_h']}</h2><p>{t['theme_sub']}</p></div>
+{theme_decks(lang, apre, "work/")}
 </section>
 
 <section id="writing" class="writing">
@@ -299,17 +299,6 @@ def case_page(c, lang, nxt):
     return page(lang, f"{d['title']} · Guido Giambartolomei", d["summary"], body, depth, alt_abs, canonical)
 
 
-def explore_page(lang):
-    depth = 1 if lang == "en" else 2
-    img_pre = "../" if lang == "en" else "../../"
-    alt = SITE["url"] + ("es/" if lang == "en" else "") + "work/explore.html"
-    body = f"""{header(lang, depth, alt, "../")}
-<main>{explore_body(lang, img_pre)}</main>
-{footer(lang)}"""
-    out = page(lang, "Work · Guido Giambartolomei", "Projects by theme and by company.", body, depth, alt, ("" if lang == "en" else "es/") + "work/explore.html")
-    return out.replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1)
-
-
 def write(rel, s):
     p = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -325,7 +314,6 @@ if __name__ == "__main__":
         os.remove(os.path.join(ROOT, "feed.xml"))
     for lang, base in (("en", ""), ("es", "es/")):
         write(base + "index.html", home(lang))
-        write(f"{base}work/explore.html", explore_page(lang))
         for i, c in enumerate(CASES):
             write(f"{base}work/{c['slug']}.html", case_page(c, lang, CASES[(i + 1) % len(CASES)]))
         if POSTS:
