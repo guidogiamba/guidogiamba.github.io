@@ -68,33 +68,12 @@ def header(lang, depth, alt_href, home):
 </div></header>"""
 
 
-FOOT_Q = {
-    "en": [("Need in-depth interviews?", "In-depth interviews"),
-           ("A usability test before launch?", "Usability test"),
-           ("A survey people actually finish?", "Survey"),
-           ("A flow people drop halfway through?", "A flow people drop"),
-           ("Copy that confuses instead of helping?", "Content design"),
-           ("A team that needs someone who researches and designs?", "Joining the team")],
-    "es": [("¿Necesitás entrevistas en profundidad?", "Entrevistas en profundidad"),
-           ("¿Un test de usabilidad antes de lanzar?", "Test de usabilidad"),
-           ("¿Una encuesta que la gente sí termine?", "Encuesta"),
-           ("¿Un flujo que la gente abandona a la mitad?", "Un flujo que se abandona"),
-           ("¿Textos que confunden en vez de ayudar?", "Content design"),
-           ("¿Un equipo que necesita a alguien que investigue y diseñe?", "Sumarme al equipo")],
-}
-
-
 def footer(lang):
-    from urllib.parse import quote
     t = UI[lang]
-    talk = "Let's talk" if lang == "en" else "Hablemos"
     write = "Write to me" if lang == "en" else "Escribime"
     mail = SITE["email"]
-    qs = "".join(f'<li><a href="mailto:{mail}?subject={quote(subj)}"><span class="fq-q">{q}</span><span class="fq-cta">{talk} <span aria-hidden="true">→</span></span></a></li>'
-                 for q, subj in FOOT_Q[lang])
     return f"""<footer id="contact" class="pop-foot"><div class="wrap">
-<div class="pf-id"><img src="/assets/face.png" alt=""><span>@guidogiamba</span></div>
-<ul class="pf-q">{qs}</ul>
+<div class="pf-id"><img src="/assets/face-line.png" alt=""><span>@guidogiamba</span></div>
 <div class="pf-cta"><p>{write}</p><a class="pf-mail" href="mailto:{mail}">{mail}</a>
 <div class="pf-links"><a href="{SITE['linkedin']}" target="_blank" rel="noopener">LinkedIn ↗</a><a href="/assets/cv/Guido-Giambartolomei-CV-{lang.upper()}.pdf" target="_blank" rel="noopener">{t['cv']} ↓</a></div></div>
 <div class="pf-bottom"><span>© 2026 Guido Giambartolomei</span><span>{t["footer"]}</span></div>
