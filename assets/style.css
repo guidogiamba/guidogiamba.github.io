@@ -295,10 +295,6 @@ p { margin: 0 0 1em; }
 
 /* ---- color footer ---- */
 .pop-foot { background: var(--accent); color: var(--on-accent); padding: 72px 0 28px; margin-top: 96px; border-radius: 32px 32px 0 0; }
-.pf-id { display: flex; align-items: center; gap: 18px; margin-bottom: 48px; }
-.pf-id img { width: clamp(52px, 7vw, 96px); height: auto; filter: brightness(0) invert(1); }
-@media (prefers-color-scheme: dark) { .pf-id img { filter: brightness(0); } }
-.pf-id span { font: 700 clamp(40px, 8vw, 104px)/1 var(--display); letter-spacing: -0.04em; }
 .pf-cta p { margin: 0 0 6px; font-size: 15px; font-weight: 600; opacity: .7; }
 .pf-mail { display: inline-block; font: 700 clamp(26px, 4.6vw, 60px)/1.1 var(--display); letter-spacing: -0.03em; color: inherit; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; word-break: break-all; }
 .pf-mail:hover { text-decoration-thickness: 6px; }
