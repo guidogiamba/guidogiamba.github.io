@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signing the bank&#x27;s contract from the app · Guido Giambartolomei</title>
+<meta name="description" content="Every client needed a signed master contract before applying for a loan or a credit card, and it could only be signed at a branch. This is the flow to sign it from the app, and every way it could fail.">
+<meta property="og:title" content="Signing the bank&#x27;s contract from the app · Guido Giambartolomei">
+<meta property="og:description" content="Every client needed a signed master contract before applying for a loan or a credit card, and it could only be signed at a branch. This is the flow to sign it from the app, and every way it could fail.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://guidogiamba.github.io/work/digital-signature.html">
+<link rel="alternate" hreflang="es" href="https://guidogiamba.github.io/es/work/digital-signature.html">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:image" content="https://guidogiamba.github.io/assets/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=dc387e99">
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+<a class="brand" href="../" aria-label="Home"><img src="../assets/face.png" alt="">Guido Giambartolomei</a>
+<nav class="nav"><a href="../#work">Work</a><a href="../#writing">Writing</a><a href="../#experience">Experience</a><a href="../#contact">Contact</a><a class="lang" href="../es/work/digital-signature.html">Español</a><a class="cv" href="../assets/cv/Guido-Giambartolomei-CV-EN.pdf" target="_blank" rel="noopener">CV ↓</a></nav>
+</div></header>
+<main class="case">
+<div class="wrap narrow">
+<a class="back" href="../#work">← All projects</a>
+<h1>Signing the bank's contract from the app</h1>
+<p class="lede">Every client needed a signed master contract before applying for a loan or a credit card, and it could only be signed at a branch. This is the flow to sign it from the app, and every way it could fail.</p>
+<dl class="facts"><div><dt>Company</dt><dd>ueno bank</dd></div><div><dt>Role</dt><dd>UX design & content</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl>
+<div class="tags"><span class=tag>UX design</span><span class=tag>Content design</span><span class=tag>Error states</span><span class=tag>Fintech</span></div>
+<p class="outcome big">From a branch visit to a code by SMS, with a clear way out for every error</p>
+</div>
+<div class="wrap wide"></div>
+<article class="wrap narrow prose">
+<p>At ueno bank, applying for a loan or a credit card required a signed “Contrato único”, a master contract that until then could only be signed in person. For clients with an offer waiting for them, the trip to a branch was an obstacle. The goal was to let them sign it from the app, with a code sent by SMS, without leaving the flow where they were applying.</p><h2>Two entry points, one signature</h2><p>The signature appeared inside two products, loans and credit cards, and the physical and digital contracts had to coexist for a while. The flow checked whether the person already had a signature in progress for another product, so nobody signed twice or got two different codes.</p><h2>Designing for what goes wrong</h2><p>Most of the work was in the states around the happy path. Each one got its own screen and its own copy:</p><ul><li>The contract isn't ready yet: we tell the person we'll let them know when they can sign.</li><li>The SMS doesn't arrive: a resend with a countdown, the same pattern people already knew from one-time codes.</li><li>The signature is processing longer than expected, or times out.</li><li>The digital path isn't possible for that person: a clear message pointing to the nearest branch, instead of a generic error.</li></ul><h2>Content for four moods</h2><p>To write the value proposition, we mapped the four states of mind someone could arrive in: sceptical (“I came to do something else, why is it asking me to sign?”), irritated (“I never signed it because going to a branch is a hassle”), curious and, after signing, pleasantly surprised. Each explored message answered one of them: why we ask for it, what we do with their data and what it unlocks.</p><h2>Iterating after launch</h2><ul><li>Early in the rollout, a group of people received the code but didn't finish signing, and in some cases the signature wasn't saved. We designed a reminder, by push and inside the app, that explained what happened and let them request a new code.</li><li>A later version added identity validation with a video selfie before signing.</li><li>The flow was then made generic, so the same pattern could be used to sign any document, and signed contracts got their own place in the profile.</li></ul><p>Some improvements we designed for the first version weren't built. They are still in the file, and they are part of the story too.</p>
+</article>
+<div class="wrap narrow">
+<a class="next" href="preguntados-redesign.html"><span class="eyebrow">Next project</span><span class="next-t">Researching the Trivia Crack redesign, iteration by iteration →</span></a>
+</div>
+</main>
+<footer class="foot"><div class="wrap"><span>© 2026 Guido Giambartolomei</span><span>Project brands and images belong to their respective owners.</span></div></footer>
+</body>
+</html>
