@@ -901,5 +901,5 @@ CASES = [
 ]
 
 # Order of the featured cards (and of the "next project" chain). Others keep their order after these.
-_ORDER = ["user-persona", "trivia-pass", "wrapped", "home"]
+_ORDER = ["home", "wrapped", "user-persona", "trivia-pass"]
 CASES.sort(key=lambda c: _ORDER.index(c["slug"]) if c["slug"] in _ORDER else len(_ORDER))
