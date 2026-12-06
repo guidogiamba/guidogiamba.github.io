@@ -65,7 +65,7 @@ def header(lang, depth, alt_href, home):
     return f"""<header class="top"><div class="wrap top-in">
 <a class="brand" href="{home}" aria-label="Home"><img src="{pre}assets/face.png" alt="">Guido Giambartolomei</a>
 <nav class="nav">{links}<a class="lang" href="{alt_href}">{t['lang_switch']}</a><a class="cv" href="{pre}assets/cv/Guido-Giambartolomei-CV-{lang.upper()}.pdf" target="_blank" rel="noopener">{t['cv']} ↓</a></nav>
-</div></header>"""
+</div><nav class="subnav wrap" aria-label="Secciones">{links}</nav></header>"""
 
 
 def footer(lang):

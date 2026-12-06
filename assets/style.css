@@ -296,10 +296,19 @@ p { margin: 0 0 1em; }
 
 /* ---- color footer ---- */
 .pop-foot { background: var(--accent); color: var(--on-accent); padding: 72px 0 28px; margin-top: 96px; border-radius: 32px 32px 0 0; }
-.pf-cta p { margin: 0 0 6px; font-size: 15px; font-weight: 600; opacity: .7; }
+.pf-cta p { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
 .pf-mail { display: inline-block; font: 700 clamp(26px, 4.6vw, 60px)/1.1 var(--display); letter-spacing: -0.03em; color: inherit; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; word-break: break-all; }
 .pf-mail:hover { text-decoration-thickness: 6px; }
 .pf-links { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
 .pf-links a { padding: 10px 18px; border-radius: 999px; background: var(--on-accent); color: var(--accent); text-decoration: none; font-weight: 600; font-size: 14px; }
-.pf-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 64px; font-size: 13px; opacity: .7; }
-@media (max-width: 560px) { .pop-foot { padding-top: 48px; border-radius: 24px 24px 0 0; } @media (prefers-reduced-motion: reduce) { 
+.pf-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 64px; font-size: 13px; }
+@media (max-width: 560px) { .pop-foot { padding-top: 48px; border-radius: 24px 24px 0 0; } }
+/* audit fixes: anchors clear the sticky header, mobile section nav, touch targets */
+[id], .folder-view { scroll-margin-top: 76px; }
+.subnav { display: none; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.subnav::-webkit-scrollbar { display: none; }
+.subnav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 14px; color: var(--muted); text-decoration: none; white-space: nowrap; }
+.subnav a:first-child { padding-left: 0; }
+.nav .lang { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 860px) { .subnav { display: flex; } [id], .folder-view { scroll-margin-top: 116px; } }
