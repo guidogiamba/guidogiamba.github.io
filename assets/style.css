@@ -4,9 +4,9 @@
   --ink: #1B1A1F;
   --muted: #5A5E69;
   --line: #E1E3E8;
-  --accent: #4A5FB5;
-  --accent-soft: #E8EBF8;
-  --on-accent: #FFFFFF;
+  --accent: #FF7A2E;
+  --accent-soft: #FFEBDF;
+  --on-accent: #1B1A1F;
   --display: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --light: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -20,8 +20,8 @@
     --ink: #ECEAE5;
     --muted: #A4A1AB;
     --line: #2C2E35;
-    --accent: #9AA8F2;
-    --accent-soft: #252A44;
+    --accent: #FF8A45;
+    --accent-soft: #3A2418;
     --on-accent: #121316;
     color-scheme: dark;
   }
@@ -184,8 +184,8 @@ p { margin: 0 0 1em; }
 .col p:not(.eyebrow) { font-size: 14px; color: color-mix(in srgb, var(--bg) 66%, transparent); }
 .writing .links a { color: var(--accent-on-ink); }
 .writing .acad li { border-bottom-color: color-mix(in srgb, var(--bg) 18%, transparent); }
-:root { --accent-on-ink: #A9B5F5; }
-@media (prefers-color-scheme: dark) { :root { --accent-on-ink: #4A5FB5; } }
+:root { --accent-on-ink: #FF9A5C; }
+@media (prefers-color-scheme: dark) { :root { --accent-on-ink: #C2500F; } }
 @media (max-width: 860px) { .pieces { grid-template-columns: 1fr; } .cols { grid-template-columns: 1fr 1fr; } .writing { padding: 56px 0; } }
 @media (max-width: 520px) { .cols { grid-template-columns: 1fr; } }
 .nav .cv { color: var(--on-accent); background: var(--accent); padding: 5px 14px; border-radius: 999px; font-weight: 500; }
