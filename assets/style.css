@@ -210,7 +210,7 @@ p { margin: 0 0 1em; }
 
 /* stats under hero */
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
-.stat { display: flex; flex-direction: column; gap: 10px; background: var(--surface); border-radius: 24px; padding: 26px 24px 24px; }
+.stat { display: flex; flex-direction: column; gap: 10px; background: color-mix(in srgb, var(--accent) 8%, var(--bg)); border-radius: 24px; padding: 26px 24px 24px; }
 .stat-n { font-family: var(--display); font-weight: 700; font-size: clamp(40px, 5vw, 56px); line-height: 1; letter-spacing: -0.03em; }
 .stat-l { font-family: var(--light); font-weight: 300; font-size: 16px; color: var(--muted); max-width: 24ch; }
 @media (max-width: 640px) { .stats { grid-template-columns: 1fr; gap: 12px; margin-top: 32px; } .stat { border-radius: 20px; padding: 20px; } }
