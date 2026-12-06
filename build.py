@@ -40,7 +40,11 @@ def page(lang, title, desc, body, depth, alt_href, canonical):
 <link rel="icon" href="{pre}assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="{pre}assets/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="{pre}assets/apple-touch-icon.png">
-<meta property="og:image" content="{SITE['url']}assets/icon-512.png">
+<meta property="og:image" content="{SITE['url']}assets/og-{lang}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Guido Giambartolomei · UX Researcher & Designer">
+<meta name="twitter:card" content="summary_large_image">
 {FONTS}
 <link rel="stylesheet" href="{pre}assets/style.css?v={CSS_V}">
 </head>
