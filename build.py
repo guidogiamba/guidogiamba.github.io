@@ -73,7 +73,6 @@ def footer(lang):
     write = "Write to me" if lang == "en" else "Escribime"
     mail = SITE["email"]
     return f"""<footer id="contact" class="pop-foot"><div class="wrap">
-<div class="pf-id"><img src="/assets/face-line.png" alt=""><span>@guidogiamba</span></div>
 <div class="pf-cta"><p>{write}</p><a class="pf-mail" href="mailto:{mail}">{mail}</a>
 <div class="pf-links"><a href="{SITE['linkedin']}" target="_blank" rel="noopener">LinkedIn ↗</a><a href="/assets/cv/Guido-Giambartolomei-CV-{lang.upper()}.pdf" target="_blank" rel="noopener">{t['cv']} ↓</a></div></div>
 <div class="pf-bottom"><span>© 2026 Guido Giambartolomei</span><span>{t["footer"]}</span></div>
