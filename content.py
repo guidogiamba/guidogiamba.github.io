@@ -398,7 +398,7 @@ CASES = [
  },
  {
   "slug": "trivia-pass", "featured": True, "cover": "pass-02.webp",
-  "company": "Etermax · Trivia Crack", "year": "",
+  "company": "Etermax · Trivia Crack", "year": "2023",
   "en": {
    "title": "Purchase confidence for the Trivia Pass",
    "role": "UX research & content",
