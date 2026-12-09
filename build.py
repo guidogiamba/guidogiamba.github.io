@@ -129,7 +129,6 @@ def home(lang):
     body = f"""{header(lang, depth, alt, homehref)}
 <main>
 <section class="hero wrap">
-<figure class="hero-quote"><blockquote>“{t['hero_quote']}”</blockquote><figcaption>{t['hero_quote_cap']} <a href="work/trivia-pass.html">Trivia Pass</a>, 2023</figcaption></figure>
 <h1>{t['hero_h']}</h1>
 <p class="hero-role">{t['hero_role']}</p>
 <p class="hero-sub">{t['hero_sub']}</p>
