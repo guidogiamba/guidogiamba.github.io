@@ -312,3 +312,31 @@ p { margin: 0 0 1em; }
 .nav .lang { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
 .links a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (max-width: 860px) { .subnav { display: flex; } [id], .folder-view { scroll-margin-top: 116px; } }
+
+/* frontend-design pass: research quote hero, display type, quieter labels */
+:root { --display: "Bricolage Grotesque", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+h1, h2, h3 { font-variation-settings: "opsz" 72; }
+.eyebrow, .mini-h { text-transform: none; letter-spacing: 0; }
+.eyebrow { font-size: 14px; }
+.eyebrow .m-role { margin-left: .9em; color: var(--ink); opacity: .7; }
+.mini-h { font-family: var(--display); font-weight: 600; font-size: 18px; letter-spacing: -0.01em; color: var(--ink); }
+
+.hero { padding-top: 72px; }
+.hero-quote { margin: 0 0 48px; }
+.hero-quote blockquote { margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(30px, 4.2vw, 54px); line-height: 1.06; letter-spacing: -0.025em; text-indent: -0.42em; color: var(--ink); max-width: 21ch; }
+.hero-quote figcaption { margin-top: 18px; font-size: 15px; color: var(--muted); }
+.hero-quote figcaption a { color: var(--accent); text-underline-offset: 3px; }
+.hero h1 { font-size: clamp(26px, 2.8vw, 36px); line-height: 1.15; max-width: none; margin-bottom: 6px; }
+.hero-role { font-size: clamp(18px, 1.8vw, 22px); }
+.hero-facts { margin: 36px 0 0; max-width: 60ch; font-size: 15px; line-height: 1.6; color: var(--muted); }
+
+/* one motion for projects only; quieter hovers elsewhere */
+.piece:hover { transform: none; }
+
+/* radius follows hierarchy: projects soft, supporting boxes tight, lists none */
+.card, .cover { border-radius: 22px; }
+.how, .pub, .next, .piece { border-radius: 10px; }
+
+a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+@media (max-width: 560px) { .hero { padding-top: 48px; } .hero-quote { margin-bottom: 40px; } .eyebrow .m-role { display: block; margin: 4px 0 0; } }
+.facts dt { text-transform: none; letter-spacing: 0; font-size: 14px; }

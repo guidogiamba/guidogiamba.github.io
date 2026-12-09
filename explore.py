@@ -40,7 +40,7 @@ def folder(key, name, sub, items, lang, img_pre):
             f'<span class="folder-sheets" aria-hidden="true">{sheets}</span>'
             f'<span class="folder-front"><span class="folder-tab" aria-hidden="true">{chips}{more}</span>'
             f'<span class="folder-label"><span class="folder-name">{name}</span><span class="folder-desc">{sub}</span>'
-            f'<span class="folder-sub">{count} <span aria-hidden="true">→</span></span></span></span></button>')
+            f'<span class="folder-sub">{count}</span></span></span></button>')
 
 
 def view(key, name, sub, items, lang, img_pre, link_pre):
