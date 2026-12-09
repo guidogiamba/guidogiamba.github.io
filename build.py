@@ -10,7 +10,7 @@ from explore import theme_decks
 import hashlib
 LOGOS = {"itti": "itti.png", "Etermax": "etermax.svg", "UADE": "uade.png", "Neuronal": "neuronal.png"}
 CSS_V = hashlib.sha1(open(os.path.join(ROOT, "assets", "style.css"), "rb").read()).hexdigest()[:8]  # cache busting
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap">'
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Inter:wght@300;400&display=swap">'
 ANCHORS = ["work", "writing", "experience", "contact"]
 
 
@@ -80,7 +80,7 @@ def footer(lang):
 
 
 def meta_line(c):
-    return " · ".join(x for x in [c["company"], c["year"]] if x)
+    return ", ".join(x for x in [c["company"].replace(" · ", ", "), c["year"]] if x)
 
 
 def card(c, lang, pre):
@@ -92,11 +92,11 @@ def card(c, lang, pre):
     return f"""<a class="card" href="{href}">
 <div class="card-img">{img}</div>
 <div class="card-body">
-<p class="eyebrow">{meta_line(c)} · {d['role']}</p>
+<p class="eyebrow"><span>{meta_line(c)}</span><span class="m-role">{d['role']}</span></p>
 <h3>{d['title']}</h3>
 <p>{d['summary']}</p>
 {outcome}
-<span class="more">{t['case_cta']} →</span>
+<span class="more">{t['case_cta']}</span>
 </div></a>"""
 
 
@@ -118,7 +118,7 @@ def home(lang):
     exp = "".join(f'<div class="exp"><span class="yrs">{y}</span><div class="who">{logo(co)}<div><h3>{r}</h3><p class="co">{co}</p></div></div><p>{d}</p></div>' for y, r, co, d in EXPERIENCE[lang])
     lst = lambda xs: "<ul>" + "".join(f"<li>{x}</li>" for x in xs) + "</ul>"
     feat_w = "".join(
-        f'<a class="piece" href="{pick(w["url"], lang)}" target="_blank" rel="noopener"><p class="eyebrow">{w["outlet"]}</p>'
+        f'<a class="piece" href="{pick(w["url"], lang)}" target="_blank" rel="noopener"><p class="eyebrow">{w["outlet"].replace(" · ", ", ")}</p>'
         f'<h3>“{pick(w["title"], lang)}”</h3><p>{pick(w["desc"], lang)}</p><span class="more">{t["read"]} ↗</span></a>'
         for w in WRITING["featured"])
     jour = ""
@@ -129,12 +129,12 @@ def home(lang):
     body = f"""{header(lang, depth, alt, homehref)}
 <main>
 <section class="hero wrap">
-<p class="eyebrow">{t['location']}</p>
+<figure class="hero-quote"><blockquote>“{t['hero_quote']}”</blockquote><figcaption>{t['hero_quote_cap']} <a href="work/trivia-pass.html">Trivia Pass</a>, 2023</figcaption></figure>
 <h1>{t['hero_h']}</h1>
 <p class="hero-role">{t['hero_role']}</p>
 <p class="hero-sub">{t['hero_sub']}</p>
 <div class="btns"><a class="btn" href="#work">{t['cta_work']}</a><a class="btn ghost" href="#writing">{t['cta_writing']}</a><a class="btn ghost" href="{SITE['linkedin']}" target="_blank" rel="noopener">LinkedIn ↗</a></div>
-<div class="stats">{"".join(f'<div class="stat"><span class="stat-n">{n}</span><span class="stat-l">{l}</span></div>' for n, l in t["stats"])}</div>
+<p class="hero-facts">{t['hero_facts']}</p>
 </section>
 
 <section id="work" class="wrap sec">
@@ -187,7 +187,7 @@ def blog_home(lang):
     t = UI[lang]
     rows = "".join(post_row(p, lang, f"blog/{p['slug']}.html") for p in POSTS[:3])
     return f"""<section id="blog" class="wrap sec">
-<div class="sec-h split"><div><h2>{t['blog_home']}</h2><p>{t['blog_sub']}</p></div><a class="more" href="blog/">{t['blog_all']} →</a></div>
+<div class="sec-h split"><div><h2>{t['blog_home']}</h2><p>{t['blog_sub']}</p></div><a class="more" href="blog/">{t['blog_all']}</a></div>
 <div class="posts">{rows}</div>
 </section>"""
 
@@ -226,7 +226,7 @@ def post_page(p, lang):
 <article class="wrap narrow prose post" lang="{p['lang']}">
 {p['html']}
 </article>
-<div class="wrap narrow"><a class="next" href="./"><span class="eyebrow">Blog</span><span class="next-t">{t['blog_back']} →</span></a></div>
+<div class="wrap narrow"><a class="next" href="./"><span class="eyebrow">Blog</span><span class="next-t">{t['blog_back']}</span></a></div>
 </main>
 {footer(lang)}"""
     canonical = ("" if lang == "en" else "es/") + f"blog/{p['slug']}.html"
@@ -288,7 +288,7 @@ def case_page(c, lang, nxt):
 {''.join(out)}
 </article>
 <div class="wrap narrow">
-<a class="next" href="{nxt['slug']}.html"><span class="eyebrow">{t['next']}</span><span class="next-t">{nxt[lang]['title']} →</span></a>
+<a class="next" href="{nxt['slug']}.html"><span class="eyebrow">{t['next']}</span><span class="next-t">{nxt[lang]['title']}</span></a>
 </div>
 </main>
 {footer(lang)}"""
