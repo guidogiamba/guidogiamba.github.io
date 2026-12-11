@@ -10,14 +10,14 @@ THEMES = [
     ("content", "Content design", "Content design",
      "Words as product: narrative, microcopy and content systems.",
      "Las palabras como producto: narrativa, microcopy y sistemas de contenido.",
-     ["wrapped", "trivia-pass", "word-crack", "user-access"]),
+     ["wrapped", "home-content", "trivia-pass", "word-crack"]),
     ("design", "UX design", "Diseño UX",
      "Flows, hierarchy and the states around the happy path.",
      "Flujos, jerarquía y los estados alrededor del camino feliz.",
-     ["home", "digital-signature"]),
+     ["home", "user-access", "digital-signature"]),
 ]
 # square tiles for cases whose cover is missing or doesn't crop well to a square
-TILES = {s: f"tile-{s}.webp" for s in ["preguntados-redesign", "trivia-challengers", "subscriptions", "returning-users", "pet-survey", "user-access", "pedidosya", "digital-signature"]}
+TILES = {s: f"tile-{s}.webp" for s in ["preguntados-redesign", "trivia-challengers", "subscriptions", "returning-users", "pet-survey", "user-access", "pedidosya", "digital-signature", "home-content"]}
 ROT = [-8, 5, -3, 7]
 
 
