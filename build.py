@@ -10,7 +10,7 @@ from explore import theme_decks
 import hashlib
 LOGOS = {"itti": "itti.png", "Etermax": "etermax.svg", "UADE": "uade.png", "Neuronal": "neuronal.png"}
 CSS_V = hashlib.sha1(open(os.path.join(ROOT, "assets", "style.css"), "rb").read()).hexdigest()[:8]  # cache busting
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Inter:wght@300;400&display=swap">'
+FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&display=swap">'
 ANCHORS = ["work", "writing", "experience", "contact"]
 
 
@@ -132,12 +132,12 @@ def home(lang):
 <h1>{t['hero_h']}</h1>
 <p class="hero-role">{t['hero_role']}</p>
 <p class="hero-sub">{t['hero_sub']}</p>
-<div class="btns"><a class="btn" href="#work">{t['cta_work']}</a><a class="btn ghost" href="#writing">{t['cta_writing']}</a><a class="btn ghost" href="{SITE['linkedin']}" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+<div class="btns"><a class="btn" href="#work">{t['cta_work']}</a><a class="btn ghost" href="#writing">{t['cta_writing']}</a><a class="textlink" href="{SITE['linkedin']}" target="_blank" rel="noopener">LinkedIn ↗</a></div>
 <p class="hero-facts">{t['hero_facts']}</p>
 </section>
 
 <section id="work" class="wrap sec">
-<div class="sec-h"><h2>{t['featured_h']}</h2><p>{t['featured_sub']}</p></div>
+<div class="sec-h"><h2>{t['featured_h']}</h2></div>
 <div class="cards">{feats}</div>
 <div class="sec-h by-theme"><h2 class="sub-h">{t['theme_h']}</h2><p>{t['theme_sub']}</p></div>
 {theme_decks(lang, apre, "work/")}
