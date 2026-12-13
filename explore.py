@@ -4,16 +4,16 @@ from content import CASES
 
 THEMES = [
     ("research", "User research", "Investigación de usuarios",
-     "Interviews, usability tests and surveys that changed decisions.",
-     "Entrevistas, tests de usabilidad y encuestas que cambiaron decisiones.",
+     "Interviews, usability tests and surveys that changed decisions",
+     "Entrevistas, tests de usabilidad y encuestas que cambiaron decisiones",
      ["user-persona", "preguntados-redesign", "trivia-challengers", "subscriptions", "returning-users", "pet-survey", "pedidosya"]),
     ("content", "Content design", "Content design",
-     "Words as product: narrative, microcopy and content systems.",
-     "Las palabras como producto: narrativa, microcopy y sistemas de contenido.",
+     "Words as product: narrative, microcopy and content systems",
+     "Las palabras como producto: narrativa, microcopy y sistemas de contenido",
      ["wrapped", "home-content", "trivia-pass", "word-crack"]),
     ("design", "UX design", "Diseño UX",
-     "Flows, hierarchy and the states around the happy path.",
-     "Flujos, jerarquía y los estados alrededor del camino feliz.",
+     "Flows, hierarchy and the states around the happy path",
+     "Flujos, jerarquía y los estados alrededor del camino feliz",
      ["home", "user-access", "digital-signature"]),
 ]
 # square tiles for cases whose cover is missing or doesn't crop well to a square

@@ -29,10 +29,9 @@ UI = {
         "cv": "CV",
         "columns": "Columns and contributions",
         "featured_h": "Featured projects",
-        "featured_sub": "Case studies told end to end",
         "case_cta": "Read case",
         "other_h": "Other projects",
-        "theme_h": "All projects, by theme", "theme_sub": "Open a folder to see what's inside.",
+        "theme_h": "All projects, by theme", "theme_sub": "Open a folder to see what's inside",
         "how_h": "How I work",
         "exp_h": "Experience",
         "skills_h": "Specialties",
@@ -70,10 +69,9 @@ UI = {
         "cv": "CV",
         "columns": "Columnas y colaboraciones",
         "featured_h": "Proyectos destacados",
-        "featured_sub": "Casos contados de punta a punta",
         "case_cta": "Ver caso",
         "other_h": "Otros proyectos",
-        "theme_h": "Todos los proyectos, por tema", "theme_sub": "Abrí una carpeta para ver qué hay adentro.",
+        "theme_h": "Todos los proyectos, por tema", "theme_sub": "Abrí una carpeta para ver qué hay adentro",
         "how_h": "Cómo trabajo",
         "exp_h": "Experiencia",
         "skills_h": "Especialidades",
@@ -176,8 +174,8 @@ WRITING["featured"] = [
      "url": "https://www.421.news/en/gta-vi-keys-of-a-launch-that-is-already-history/|https://www.421.news/es/gta-vi-claves-de-un-lanzamiento-que-ya-es-historia/"},
 ]
 WRITING_LEAD = {
-    "en": "Published in Revista Anfibia, Infobae, Revista 421 and Revista USERS.",
-    "es": "Publicado en Revista Anfibia, Infobae, Revista 421 y Revista USERS.",
+    "en": "Published in Revista Anfibia, Infobae, Revista 421 and Revista USERS",
+    "es": "Publicado en Revista Anfibia, Infobae, Revista 421 y Revista USERS",
 }
 
 FIGMA = "https://www.figma.com/design/EJSFtQACvGCfV3qEGOC5gG/Guido%E2%80%99s-UX-Portfolio"
@@ -405,7 +403,7 @@ CASES = [
    "title": "Purchase confidence for the Trivia Pass",
    "role": "UX research & content",
    "summary": "Interviews showed that players who wanted the pass hesitated at checkout. Two timers with no hierarchy were the reason.",
-   "outcome": "Players hesitated because two timers had no hierarchy",
+   "outcome": "",
    "tags": ["Interviews", "Content design", "Conversion"],
    "blocks": [
     ("p", "The Trivia Pass is one of the game's main monetization offers. Qualitative research showed that even players interested in buying it hesitated at the moment of purchase. My goal was to find and fix the friction on the purchase screen."),
@@ -427,7 +425,7 @@ CASES = [
    "title": "Confianza de compra en el Trivia Pass",
    "role": "UX research y contenido",
    "summary": "Las entrevistas mostraron que los jugadores que querían el pase dudaban al pagar. La causa: dos temporizadores sin jerarquía.",
-   "outcome": "Los jugadores dudaban porque dos temporizadores no tenían jerarquía",
+   "outcome": "",
    "tags": ["Entrevistas", "Content design", "Conversión"],
    "blocks": [
     ("p", "El Trivia Pass es una de las principales ofertas de monetización del juego. La investigación cualitativa mostró que incluso los jugadores interesados dudaban en el momento de comprar. Mi objetivo fue encontrar y resolver la fricción de la pantalla de compra."),
