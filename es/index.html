@@ -21,94 +21,79 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&display=swap">
 <link rel="stylesheet" href="../assets/style.css?v=4a69aaf7">
 </head>
-<body>
-<header class="top"><div class="wrap top-in">
-<a class="brand" href="./" aria-label="Home"><img src="../assets/face.png" alt="">Guido Giambartolomei</a>
-<nav class="nav"><a href="./#work">Proyectos</a><a href="./#apps">Mis apps</a><a href="./#writing">Escritura</a><a href="./#experience">Experiencia</a><a href="./#contact">Contacto</a><a class="lang" href="../">English</a><a class="cv" href="../assets/cv/Guido-Giambartolomei-CV-ES.pdf" target="_blank" rel="noopener">CV ↓</a></nav>
-</div><nav class="subnav wrap" aria-label="Secciones"><a href="./#work">Proyectos</a><a href="./#apps">Mis apps</a><a href="./#writing">Escritura</a><a href="./#experience">Experiencia</a><a href="./#contact">Contacto</a></nav></header>
-<main>
-<section class="hero wrap">
-<h1>Hola, soy Guido Giambartolomei</h1>
-<p class="hero-role">UX researcher que también diseña</p>
-<p class="hero-sub">Investigo cómo las personas entienden y deciden dentro de un producto, y diseño los flujos que responden a eso.</p>
-<div class="btns"><a class="btn" href="#work">Ver proyectos</a><a class="btn ghost" href="#writing">Leer mis notas</a><a class="textlink" href="https://www.linkedin.com/in/guidogiamba/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
-<p class="hero-facts">Vivo en Buenos Aires y trabajo remoto o híbrido. +7 años de research, contenido y diseño UX: 30 estudios y +40 entrevistas con usuarios reales.</p>
-</section>
+<body class="doorsite">
+<style>
+:root{--bg:#fff;--surface:#F7F7F9;--ink:#14140F;--muted:#55545C;--line:#E1E3E8;--accent:#4A5FB5;--accent-soft:#E8EBF8;--on-accent:#fff;color-scheme:light}
+.page{display:none;position:fixed;z-index:20;left:50%;top:56px;bottom:96px;width:min(1080px,calc(100% - 32px));transform:translateX(-50%);flex-direction:column}
+.page:target{display:flex;animation:open .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes open{from{opacity:0;transform:translateX(-50%) scale(.96)}}
+.page .win-bar{justify-content:space-between}
+.page .win-bar span.name{display:flex;align-items:center}
+.x{display:flex;align-items:center;justify-content:center;min-height:32px;padding:0 14px;border:2px solid var(--ink);border-radius:999px;text-decoration:none}
+.x:hover{background:var(--ink);color:#fff}
+.page-in{overflow:auto;overscroll-behavior:contain;padding:28px clamp(18px,4vw,44px) 48px}
+.page-in>h2{font-size:clamp(30px,4vw,44px);margin-bottom:20px}
+.page-in .wrap{padding:0;max-width:none}.page-in .sec{padding:0;margin:0}.page-in .sec-h>h2{display:none}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px 20px}
+.tile{text-decoration:none;display:block}.tile img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid var(--line);transition:transform .25s}
+.tile:hover img{transform:translateY(-4px)}.tile h3{font-size:18px;line-height:1.25;margin:10px 0 2px}.tile p{font-size:14px;color:var(--muted);margin:0}
+.page .writing{margin:0;padding:24px;border-radius:14px}.page .pieces{margin:0 0 36px}
+.page{display:none;position:fixed;z-index:20;flex-direction:column;overflow:hidden}
+.page-in{overflow:auto;overscroll-behavior:contain;padding:28px clamp(18px,4vw,44px) 48px}
+.page-in>h2{font-size:clamp(30px,4vw,44px);margin-bottom:20px}
+.page-in .wrap{padding:0;max-width:none}.page-in .sec{padding:0;margin:0}.page-in .sec-h>h2{display:none}
+.page .writing{margin:0;padding:24px;border-radius:14px}.page .pieces{margin:0 0 36px}
+.page-in #blog{margin-top:32px}.page-in #blog .sec-h>div>h2{display:block}
+.legal{margin:32px 0 0;font-size:13px;color:var(--muted)}
 
-<section id="work" class="wrap sec">
-<div class="sec-h"><h2>Proyectos destacados</h2></div>
-<div class="cards"><a class="card" href="work/home.html">
-<div class="card-img"><img src="../assets/img/home-01.webp" alt="" loading="lazy"></div>
-<div class="card-body">
-<p class="eyebrow"><span>ueno bank, 2026</span><span class="m-role">Diseño UX y contenido</span></p>
-<h3>Rediseño de la home para escalar</h3>
-<p>La home de la app ya no tenía lugar para productos nuevos. Rehíce su jerarquía, un sistema de banners y un módulo de recordatorios para que crezca con el roadmap.</p>
-<p class="outcome">Alcance: la pantalla principal de la app para todos los clientes, B2C y B2B, de la jerarquía y la navegación a los banners, los recordatorios y el copy</p>
-<span class="more">Ver caso</span>
-</div></a><a class="card" href="work/wrapped.html">
-<div class="card-img"><img src="../assets/img/wrapped-01.webp" alt="" loading="lazy"></div>
-<div class="card-body">
-<p class="eyebrow"><span>ueno bank, 2025</span><span class="m-role">Content design y storytelling</span></p>
-<h3>Wrapped de fin de año</h3>
-<p>Un resumen del año que convirtió la actividad de cada cuenta en una historia que dan ganas de abrir, y que terminaba en una oferta de producto a medida.</p>
-<p class="outcome">1,5M de usuarios · 60% de completitud · 10% activó productos nuevos</p>
-<span class="more">Ver caso</span>
-</div></a><a class="card" href="work/user-persona.html">
-<div class="card-img"><img src="../assets/img/persona-05.webp" alt="" loading="lazy"></div>
-<div class="card-body">
-<p class="eyebrow"><span>Etermax, Trivia Crack, 2024</span><span class="m-role">UX research</span></p>
-<h3>User personas de Preguntados</h3>
-<p>Encuestas y entrevistas en profundidad con cuatro segmentos de jugadores para entender por qué juegan y quiénes pagan.</p>
-<p class="outcome">5 personas a partir de 4 segmentos · quienes juegan para aprender monetizan más</p>
-<span class="more">Ver caso</span>
-</div></a><a class="card" href="work/trivia-pass.html">
-<div class="card-img"><img src="../assets/img/pass-cover.webp" alt="" loading="lazy"></div>
-<div class="card-body">
-<p class="eyebrow"><span>Etermax, Trivia Crack, 2023</span><span class="m-role">UX research y contenido</span></p>
-<h3>Confianza de compra en el Trivia Pass</h3>
-<p>Las entrevistas mostraron que los jugadores que querían el pase dudaban al pagar. La causa: dos temporizadores sin jerarquía.</p>
-
-<span class="more">Ver caso</span>
-</div></a></div>
-<div class="sec-h by-theme"><h2 class="sub-h">Todos los proyectos, por tema</h2><p>Abrí una carpeta para ver qué hay adentro</p></div>
-<div class="folders"><button class="folder" type="button" data-cat="research" aria-expanded="false" aria-controls="fv-research"><span class="folder-sheets" aria-hidden="true"><span class="fs fs-1" style="background-image:url('../assets/img/persona-05.webp')"></span><span class="fs fs-2" style="background-image:url('../assets/img/tile-preguntados-redesign.webp')"></span><span class="fs fs-3" style="background-image:url('../assets/img/tile-trivia-challengers.webp')"></span></span><span class="folder-front"><span class="folder-tab" aria-hidden="true"><span class="fchip"><img src="../assets/img/persona-05.webp" alt="" loading="lazy"></span><span class="fchip"><img src="../assets/img/tile-preguntados-redesign.webp" alt="" loading="lazy"></span><span class="fchip"><img src="../assets/img/tile-trivia-challengers.webp" alt="" loading="lazy"></span><span class="fchip fchip-more">+4</span></span><span class="folder-label"><span class="folder-name">Investigación de usuarios</span><span class="folder-desc">Entrevistas, tests de usabilidad y encuestas que cambiaron decisiones</span><span class="folder-sub">7 proyectos</span></span></span></button><button class="folder" type="button" data-cat="content" aria-expanded="false" aria-controls="fv-content"><span class="folder-sheets" aria-hidden="true"><span class="fs fs-1" style="background-image:url('../assets/img/wrapped-01.webp')"></span><span class="fs fs-2" style="background-image:url('../assets/img/homecontent-01.webp')"></span><span class="fs fs-3" style="background-image:url('../assets/img/pass-cover.webp')"></span></span><span class="folder-front"><span class="folder-tab" aria-hidden="true"><span class="fchip"><img src="../assets/img/wrapped-01.webp" alt="" loading="lazy"></span><span class="fchip"><img src="../assets/img/tile-home-content.webp" alt="" loading="lazy"></span><span class="fchip"><img src="../assets/img/pass-cover.webp" alt="" loading="lazy"></span><span class="fchip fchip-more">+1</span></span><span class="folder-label"><span class="folder-name">Content design</span><span class="folder-desc">Las palabras como producto: narrativa, microcopy y sistemas de contenido</span><span class="folder-sub">4 proyectos</span></span></span></button><button class="folder" type="button" data-cat="design" aria-expanded="false" aria-controls="fv-design"><span class="folder-sheets" aria-hidden="true"><span class="fs fs-1" style="background-image:url('../assets/img/home-01.webp')"></span><span class="fs fs-2" style="background-image:url('../assets/img/access-04.webp')"></span><span class="fs fs-3" style="background-image:url('../assets/img/signature-01.webp')"></span></span><span class="folder-front"><span class="folder-tab" aria-hidden="true"><span class="fchip"><img src="../assets/img/home-01.webp" alt="" loading="lazy"></span><span class="fchip"><img src="../assets/img/tile-user-access.webp" alt="" loading="lazy"></span><span class="fchip"><img src="../assets/img/tile-digital-signature.webp" alt="" loading="lazy"></span></span><span class="folder-label"><span class="folder-name">Diseño UX</span><span class="folder-desc">Flujos, jerarquía y los estados alrededor del camino feliz</span><span class="folder-sub">3 proyectos</span></span></span></button><div class="folder-view" id="fv-research" data-cat="research" hidden><div class="fv-in"><div class="fv-head"><div><h3>Investigación de usuarios</h3><p>Entrevistas, tests de usabilidad y encuestas que cambiaron decisiones</p></div><button class="fv-close" type="button" aria-label="Cerrar">×</button></div><div class="tls"><a class="tl" href="work/user-persona.html" style="--r:-8deg;--d:0.000s"><span class="tl-img"><img src="../assets/img/persona-05.webp" alt="" loading="lazy"></span><span class="tl-t">User personas de Preguntados</span><span class="tl-m">Etermax · Trivia Crack · 2024</span></a><a class="tl" href="work/preguntados-redesign.html" style="--r:5deg;--d:0.045s"><span class="tl-img"><img src="../assets/img/tile-preguntados-redesign.webp" alt="" loading="lazy"></span><span class="tl-t">Research del rediseño de Preguntados, iteración por iteración</span><span class="tl-m">Etermax · Trivia Crack · 2023</span></a><a class="tl" href="work/trivia-challengers.html" style="--r:-3deg;--d:0.090s"><span class="tl-img"><img src="../assets/img/tile-trivia-challengers.webp" alt="" loading="lazy"></span><span class="tl-t">Trivia Challengers: por qué no volvían para la segunda ronda</span><span class="tl-m">Etermax · Trivia Crack · 2023</span></a><a class="tl" href="work/subscriptions.html" style="--r:7deg;--d:0.135s"><span class="tl-img"><img src="../assets/img/tile-subscriptions.webp" alt="" loading="lazy"></span><span class="tl-t">¿Por qué pagarían los jugadores de Preguntados?</span><span class="tl-m">Etermax · Trivia Crack · 2023</span></a><a class="tl" href="work/returning-users.html" style="--r:-8deg;--d:0.180s"><span class="tl-img"><img src="../assets/img/tile-returning-users.webp" alt="" loading="lazy"></span><span class="tl-t">Jugadores que volvían y ya no reconocían el juego</span><span class="tl-m">Etermax · Trivia Crack · 2024</span></a><a class="tl" href="work/pet-survey.html" style="--r:5deg;--d:0.225s"><span class="tl-img"><img src="../assets/img/tile-pet-survey.webp" alt="" loading="lazy"></span><span class="tl-t">Encuesta sobre la mascota</span><span class="tl-m">Etermax · Trivia Crack · 2024</span></a><a class="tl" href="work/pedidosya.html" style="--r:-3deg;--d:0.270s"><span class="tl-img"><img src="../assets/img/tile-pedidosya.webp" alt="" loading="lazy"></span><span class="tl-t">Plan de research para el buscador</span><span class="tl-m">PedidosYa</span></a></div></div></div><div class="folder-view" id="fv-content" data-cat="content" hidden><div class="fv-in"><div class="fv-head"><div><h3>Content design</h3><p>Las palabras como producto: narrativa, microcopy y sistemas de contenido</p></div><button class="fv-close" type="button" aria-label="Cerrar">×</button></div><div class="tls"><a class="tl" href="work/wrapped.html" style="--r:-8deg;--d:0.000s"><span class="tl-img"><img src="../assets/img/wrapped-01.webp" alt="" loading="lazy"></span><span class="tl-t">Wrapped de fin de año</span><span class="tl-m">ueno bank · 2025</span></a><a class="tl" href="work/home-content.html" style="--r:5deg;--d:0.045s"><span class="tl-img"><img src="../assets/img/tile-home-content.webp" alt="" loading="lazy"></span><span class="tl-t">Reglas de contenido para la nueva home</span><span class="tl-m">ueno bank · 2026</span></a><a class="tl" href="work/trivia-pass.html" style="--r:-3deg;--d:0.090s"><span class="tl-img"><img src="../assets/img/pass-cover.webp" alt="" loading="lazy"></span><span class="tl-t">Confianza de compra en el Trivia Pass</span><span class="tl-m">Etermax · Trivia Crack · 2023</span></a><a class="tl" href="work/word-crack.html" style="--r:7deg;--d:0.135s"><span class="tl-img"><img src="../assets/img/wordcrack-03.webp" alt="" loading="lazy"></span><span class="tl-t">La experiencia de “nueva partida” en Word Crack</span><span class="tl-m">Etermax · Word Crack</span></a></div></div></div><div class="folder-view" id="fv-design" data-cat="design" hidden><div class="fv-in"><div class="fv-head"><div><h3>Diseño UX</h3><p>Flujos, jerarquía y los estados alrededor del camino feliz</p></div><button class="fv-close" type="button" aria-label="Cerrar">×</button></div><div class="tls"><a class="tl" href="work/home.html" style="--r:-8deg;--d:0.000s"><span class="tl-img"><img src="../assets/img/home-01.webp" alt="" loading="lazy"></span><span class="tl-t">Rediseño de la home para escalar</span><span class="tl-m">ueno bank · 2026</span></a><a class="tl" href="work/user-access.html" style="--r:5deg;--d:0.045s"><span class="tl-img"><img src="../assets/img/tile-user-access.webp" alt="" loading="lazy"></span><span class="tl-t">Gestión de accesos para empresas</span><span class="tl-m">ueno empresas</span></a><a class="tl" href="work/digital-signature.html" style="--r:-3deg;--d:0.090s"><span class="tl-img"><img src="../assets/img/tile-digital-signature.webp" alt="" loading="lazy"></span><span class="tl-t">Firmar el contrato del banco desde la app</span><span class="tl-m">ueno bank · 2026</span></a></div></div></div></div>
-<script>
-(() => {
-  const grid = document.querySelector('.folders');
-  const folders = [...grid.querySelectorAll('.folder')];
-  let current = null;
-  const place = () => {
-    if (!current) return;
-    const view = document.getElementById(current.getAttribute('aria-controls'));
-    // put the panel right after the last folder in the clicked folder's row
-    const top = current.offsetTop;
-    const rowEnd = folders.filter(f => f.offsetTop === top).pop();
-    rowEnd.after(view);
-    const g = grid.getBoundingClientRect(), r = current.getBoundingClientRect();
-    view.style.setProperty('--x', (r.left - g.left + r.width / 2) + 'px');
-  };
-  const close = () => {
-    if (!current) return;
-    current.setAttribute('aria-expanded', 'false');
-    document.getElementById(current.getAttribute('aria-controls')).hidden = true;
-    grid.classList.remove('has-open'); current = null;
-  };
-  folders.forEach(f => f.onclick = () => {
-    const same = current === f; close();
-    if (same) return;
-    current = f; f.setAttribute('aria-expanded', 'true'); grid.classList.add('has-open');
-    const view = document.getElementById(f.getAttribute('aria-controls'));
-    view.hidden = false; place();
-    const r = view.getBoundingClientRect();
-    if (r.bottom > innerHeight) view.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest'});
-  });
-  grid.querySelectorAll('.fv-close').forEach(b => b.onclick = () => { const f = current; close(); f && f.focus({preventScroll: true}); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && current) { const f = current; close(); f.focus({preventScroll: true}); } });
-  addEventListener('resize', place);
-})();
-</script>
-</section>
-<section id="apps" class="wrap sec">
+.doorsite h1,.doorsite h2{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+body.doorsite{background:#F6F5F1;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.top-b{padding:clamp(16px,3vh,30px) clamp(20px,4vw,48px) clamp(18px,3.5vh,36px)}
+.top-row{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:15px}
+.who-b{display:flex;gap:14px;align-items:center}
+.face{flex:none;width:68px;height:78px;display:block}
+.face img{width:100%;height:100%;object-fit:contain;transform-origin:50% 80%;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.face:hover img,.face:active img{transform:rotate(-10deg)}
+.links-b{display:flex;gap:24px}.links-b a{text-decoration:none}.links-b a:hover{text-decoration:underline}
+.top-b h1{margin:clamp(12px,3.5vh,34px) 0 clamp(8px,2vh,18px);font-size:clamp(46px,min(9.6vw,15vh),124px);line-height:.92;letter-spacing:-.055em}
+.top-b p{margin:0;font-size:clamp(17px,min(2vw,3vh),25px);line-height:1.35;max-width:46ch}
+.doors{flex:1;display:flex;min-height:0}
+.door{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:28px 24px;text-decoration:none;overflow:hidden;transition:flex-grow .45s cubic-bezier(.2,.8,.2,1)}
+.door:hover,.door:focus-visible{flex-grow:2}
+.door:focus-visible{outline:3px solid #14140F;outline-offset:-10px}
+.glyph{font-size:clamp(56px,min(8vw,15vh),110px);font-weight:700;line-height:.9;letter-spacing:-.05em;white-space:nowrap;transform-origin:left center;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.door:hover .glyph,.door:focus-visible .glyph{transform:rotate(-4deg) scale(1.08)}
+.lab b{display:block;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.025em;line-height:1.05}.lab small{font-size:14px;line-height:1.35}
+/* la sección abierta ocupa toda la pantalla y entra desde abajo */
+.page{background:#fff;inset:0;left:0;top:0;bottom:0;width:100%;transform:none;border:0;border-radius:0;box-shadow:none}
+.page:target{animation:up .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(100%)}}
+.sheet-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px clamp(16px,4vw,48px);flex:none;font-weight:700}
+.tabs{display:flex;gap:8px}
+.tab-b{display:flex;align-items:center;justify-content:center;min-width:52px;height:40px;padding:0 10px;border-radius:999px;border:2px solid currentColor;text-decoration:none;font-size:16px;font-weight:700}
+.tab-b[aria-current]{background:#fff;color:#14140F;border-color:#fff}
+.sheet-bar .x{border-color:currentColor}.sheet-bar .x:hover{background:#fff;color:#14140F}
+.page-in{flex:1}.page-in>*{max-width:1080px;margin-left:auto;margin-right:auto}
+@media (max-width:860px){
+ .doorsite .face{width:52px;height:60px}
+ .links-b{gap:16px;font-size:14px}.links-b .hide-m,.who-b span{display:none}
+ .doors{flex-direction:column}
+ .door{flex-direction:row-reverse;align-items:center;padding:8px 20px}
+ .lab{flex:1}.lab b{font-size:23px}.lab small{font-size:13px}
+ .glyph{font-size:clamp(34px,7vh,52px);transform-origin:right center}
+ .page{width:100%;top:0;bottom:0}
+ .tab-b{min-width:44px;height:36px;padding:0 6px;font-size:14px}.sheet-bar{padding:10px 12px}.tabs{gap:6px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<header class="top-b">
+<div class="top-row"><div class="who-b"><span class="face"><img src="../assets/face-line.png" alt=""></span><span>UX researcher y diseñador · Buenos Aires</span></div>
+<nav class="links-b"><a href="../assets/cv/Guido-Giambartolomei-CV-ES.pdf" target="_blank" rel="noopener">CV ↓</a><a class="hide-m" href="https://www.linkedin.com/in/guidogiamba/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="mailto:guidogiamba@gmail.com">Escribime</a><a href="../">English</a></nav></div>
+<h1>Hola, soy Guido.</h1>
+<p>Investigo cómo las personas entienden y deciden dentro de un producto, y diseño los flujos que responden a eso.</p>
+</header>
+<main class="doors"><a class="door" href="#work" style="background:#4A5FB5;color:#FFFFFF"><span class="glyph" aria-hidden="true">UX</span><span class="lab"><b>Trabajos</b><small>Research y diseño de producto</small></span></a><a class="door" href="#apps" style="background:#D4FF3F;color:#14140F"><span class="glyph" aria-hidden="true">&lt;/&gt;</span><span class="lab"><b>Mis apps</b><small>Vibecodeadas, para usar acá</small></span></a><a class="door" href="#writing" style="background:#FF6B4A;color:#14140F"><span class="glyph" aria-hidden="true">“Aa”</span><span class="lab"><b>Lo que escribo</b><small>Juegos, cultura y tecnología</small></span></a><a class="door" href="#experience" style="background:#14140F;color:#F6F5F1"><span class="glyph" aria-hidden="true">+7</span><span class="lab"><b>Experiencia</b><small>+7 años entre fintech y videojuegos</small></span></a></main>
+<section class="page" id="work" aria-labelledby="h-work"><div class="sheet-bar" style="background:#4A5FB5;color:#FFFFFF"><nav class="tabs" aria-label="Secciones"><a class="tab-b" href="#work" aria-label="Trabajos" title="Trabajos" aria-current=page>UX</a><a class="tab-b" href="#apps" aria-label="Mis apps" title="Mis apps">&lt;/&gt;</a><a class="tab-b" href="#writing" aria-label="Lo que escribo" title="Lo que escribo">“Aa”</a><a class="tab-b" href="#experience" aria-label="Experiencia" title="Experiencia">+7</a></nav><a class="x" href="#_">Cerrar ✕</a></div><div class="page-in" tabindex="-1"><h2 id="h-work">Trabajos</h2><div class="tiles"><a class="tile" href="work/home.html"><img src="../assets/img/home-01.webp" alt="" loading="lazy"><h3>Rediseño de la home para escalar</h3><p>ueno bank, 2026</p></a><a class="tile" href="work/wrapped.html"><img src="../assets/img/wrapped-01.webp" alt="" loading="lazy"><h3>Wrapped de fin de año</h3><p>ueno bank, 2025</p></a><a class="tile" href="work/user-persona.html"><img src="../assets/img/persona-05.webp" alt="" loading="lazy"><h3>User personas de Preguntados</h3><p>Etermax, Trivia Crack, 2024</p></a><a class="tile" href="work/trivia-pass.html"><img src="../assets/img/pass-cover.webp" alt="" loading="lazy"><h3>Confianza de compra en el Trivia Pass</h3><p>Etermax, Trivia Crack, 2023</p></a><a class="tile" href="work/home-content.html"><img src="../assets/img/homecontent-01.webp" alt="" loading="lazy"><h3>Reglas de contenido para la nueva home</h3><p>ueno bank, 2026</p></a><a class="tile" href="work/user-access.html"><img src="../assets/img/access-04.webp" alt="" loading="lazy"><h3>Gestión de accesos para empresas</h3><p>ueno empresas</p></a><a class="tile" href="work/digital-signature.html"><img src="../assets/img/signature-01.webp" alt="" loading="lazy"><h3>Firmar el contrato del banco desde la app</h3><p>ueno bank, 2026</p></a><a class="tile" href="work/preguntados-redesign.html"><img src="../assets/img/tile-preguntados-redesign.webp" alt="" loading="lazy"><h3>Research del rediseño de Preguntados, iteración por iteración</h3><p>Etermax, Trivia Crack, 2023</p></a><a class="tile" href="work/trivia-challengers.html"><img src="../assets/img/tile-trivia-challengers.webp" alt="" loading="lazy"><h3>Trivia Challengers: por qué no volvían para la segunda ronda</h3><p>Etermax, Trivia Crack, 2023</p></a><a class="tile" href="work/subscriptions.html"><img src="../assets/img/tile-subscriptions.webp" alt="" loading="lazy"><h3>¿Por qué pagarían los jugadores de Preguntados?</h3><p>Etermax, Trivia Crack, 2023</p></a><a class="tile" href="work/returning-users.html"><img src="../assets/img/tile-returning-users.webp" alt="" loading="lazy"><h3>Jugadores que volvían y ya no reconocían el juego</h3><p>Etermax, Trivia Crack, 2024</p></a><a class="tile" href="work/word-crack.html"><img src="../assets/img/wordcrack-03.webp" alt="" loading="lazy"><h3>La experiencia de “nueva partida” en Word Crack</h3><p>Etermax, Word Crack</p></a><a class="tile" href="work/pet-survey.html"><img src="../assets/img/tile-pet-survey.webp" alt="" loading="lazy"><h3>Encuesta sobre la mascota</h3><p>Etermax, Trivia Crack, 2024</p></a><a class="tile" href="work/pedidosya.html"><img src="../assets/img/pedidosya-01.webp" alt="" loading="lazy"><h3>Plan de research para el buscador</h3><p>PedidosYa</p></a></div><p class="legal">Las marcas e imágenes de los proyectos pertenecen a sus respectivos dueños.</p></div></section><section class="page" id="apps" aria-labelledby="h-apps"><div class="sheet-bar" style="background:#D4FF3F;color:#14140F"><nav class="tabs" aria-label="Secciones"><a class="tab-b" href="#work" aria-label="Trabajos" title="Trabajos">UX</a><a class="tab-b" href="#apps" aria-label="Mis apps" title="Mis apps" aria-current=page>&lt;/&gt;</a><a class="tab-b" href="#writing" aria-label="Lo que escribo" title="Lo que escribo">“Aa”</a><a class="tab-b" href="#experience" aria-label="Experiencia" title="Experiencia">+7</a></nav><a class="x" href="#_">Cerrar ✕</a></div><div class="page-in" tabindex="-1"><h2 id="h-apps">Mis apps</h2><section  class="wrap sec">
 <div class="sec-h"><h2>Mis apps</h2></div>
 <div class="app-intro"><h3><img src="../assets/img/cajonera-icon.svg" alt="">Cajonera</h3>
 <p>Es una app que diseñé yo y que uso todos los días para pasarme links entre mis dispositivos: la computadora, la tablet y el iPhone.</p>
@@ -126,34 +111,11 @@
 (() => { const box = document.querySelector(".dev-desk .screen"), f = box.firstElementChild;
   new ResizeObserver(() => { const k = box.clientWidth / 1000; f.style.transform = `scale(${k})`; f.style.height = `${box.clientHeight / k}px`; }).observe(box); })();
 </script>
-</section>
-<section id="writing" class="writing">
-<div class="wrap">
-<div class="sec-h"><p class="eyebrow">Escritura y publicaciones</p><h2 class="lead">Publicado en Revista Anfibia, Infobae, Revista 421 y Revista USERS</h2><p>Antes de UX escribí sobre tecnología y videojuegos en medios gráficos y digitales. También hago investigación académica sobre juegos.</p></div>
-<div class="pieces"><a class="piece" href="https://www.421.news/es/decompilacion-juegos/" target="_blank" rel="noopener"><p class="eyebrow">Revista 421, 2026</p><h3>“Qué está pasando con la decompilación de videojuegos”</h3><p>Por qué los agentes de IA hacen que abrir el código de un juego sea tanto más rápido, de los mashups imposibles al GTA VI en PC.</p><span class="more">Leer nota ↗</span></a><a class="piece" href="https://www.revistaanfibia.com/coscu-el-senor-twitch/" target="_blank" rel="noopener"><p class="eyebrow">Revista Anfibia, 2020</p><h3>“Coscu, el Señor Twitch”</h3><p>Crónica larga sobre el streamer más grande de Argentina y cómo Twitch se volvió una escena.</p><span class="more">Leer nota ↗</span></a><a class="piece" href="https://www.421.news/es/gta-vi-claves-de-un-lanzamiento-que-ya-es-historia/" target="_blank" rel="noopener"><p class="eyebrow">Revista 421, 2026</p><h3>“GTA VI: claves de un lanzamiento que ya es historia”</h3><p>Un análisis del lanzamiento de GTA VI, escrito con Julio Alonso.</p><span class="more">Leer nota ↗</span></a></div>
-<h3 class="mini-h">Columnas y colaboraciones</h3>
-<div class="cols"><div class="col"><p class="eyebrow">2026 – presente</p><h3>Revista 421</h3><p>Notas sobre videojuegos y cultura.</p><ul class=links><li><a href="https://www.421.news/author/guido-giambartolomei/" target="_blank" rel="noopener">Todas mis notas ↗</a></li></ul></div><div class="col"><p class="eyebrow">2020</p><h3>Revista Anfibia</h3><p>Crónica larga sobre el streamer más grande de Argentina y la escena de Twitch.</p></div><div class="col"><p class="eyebrow">2020 – 2021</p><h3>Infobae</h3><p>Columna semanal sobre la industria de los videojuegos, explicando noticias y tendencias para un público general.</p></div><div class="col"><p class="eyebrow">2017 – 2018</p><h3>Revista USERS</h3><p>Columnas mensuales de videojuegos y de Linux en una revista de tecnología en papel, con una nota de tapa (diciembre de 2017).</p></div></div>
-<h3 class="mini-h">Académico</h3>
-<ul class="acad"><li>“Sub-videogames as new games” (2025). Paper presentado en el congreso de la International Communication Association (ICA).</li><li>“Speedruns como meta-videojuegos” (2020). Ensayo sobre las comunidades de speedrunning, Ludorama.</li><li>“Hacia una algoritmización de los sentimientos” (2016). Ponencia en el Congreso Internacional de Humanidades Digitales, Buenos Aires.</li></ul>
-</div>
-</section>
-
-<section id="experience" class="wrap sec">
-<div class="sec-h"><h2>Experiencia</h2></div>
-<div class="exps"><div class="exp"><span class="yrs">2025 – 2026</span><div class="who"><span class="logo"><img src="../assets/logos/itti.png" alt=""></span><div><h3>UX Designer</h3><p class="co">itti · ueno bank</p></div></div><p>Equipo core de la home de la app, B2C y B2B. Wrapped de fin de año, la nueva home, gestión de accesos para empresas y content design en el design system.</p></div><div class="exp"><span class="yrs">2023 – 2025</span><div class="who"><span class="logo"><img src="../assets/logos/etermax.svg" alt=""></span><div><h3>UX Researcher</h3><p class="co">Etermax</p></div></div><p>Research evaluativo y generativo para UX y Producto en Preguntados y Word Crack: personas, monetización, encuestas in-game y usabilidad.</p></div><div class="exp"><span class="yrs">2022</span><div class="who"><span class="logo"><img src="../assets/logos/etermax.svg" alt=""></span><div><h3>UX Content Designer</h3><p class="co">Etermax</p></div></div><p>UX writing en inglés para Preguntados: diálogos, copy, CTAs, guías de contenido y localización.</p></div><div class="exp"><span class="yrs">2019 – 2022</span><div class="who"><span class="logo"><img src="../assets/logos/neuronal.png" alt=""></span><div><h3>Research Data Analyst</h3><p class="co">Neuronal</p></div></div><p>Research de social listening para marcas de consumo: recolección de datos con Python y SQL, dashboards e informes de tendencias.</p></div><div class="exp"><span class="yrs">2025 – presente</span><div class="who"><span class="logo"><img src="../assets/logos/uade.png" alt=""></span><div><h3>Docente, Taller de Diseño de Videojuegos</h3><p class="co">UADE</p></div></div><p>Diseño de juegos para estudiantes de segundo año de diseño: mecánicas, feedback loops y core loops.</p></div></div>
-<div class="cols3">
-<div><h3 class="mini-h">Especialidades</h3><ul><li>Investigación cualitativa y cuantitativa</li><li>Tests de usabilidad y entrevistas</li><li>Encuestas, segmentación y NPS / CSAT</li><li>Diseño de interacción y flujos</li><li>Content design y arquitectura de información</li><li>Análisis de datos con SQL y dashboards</li></ul></div>
-<div><h3 class="mini-h">Formación</h3><ul><li>Licenciatura en Comunicación Social · UBA · 2013–2020</li><li>Diplomatura en UX Research · Educación IT · 2024</li><li>Curso de Product Owner · Educación IT · 2024</li></ul></div>
-<div><h3 class="mini-h">Idiomas y herramientas</h3><ul><li>Español: nativo · Inglés: C2 (Cambridge CPE)</li><li>Figma, FigJam, Miro, Maze, Useberry, PlaytestCloud</li><li>SQL, Amplitude, Tableau, Braze, Jira, Notion</li><li>Claude Code, NotebookLM</li></ul></div>
-</div>
-</section>
-
-
-</main>
-<footer id="contact" class="pop-foot"><div class="wrap">
-<div class="pf-cta"><p>Escribime</p><a class="pf-mail" href="mailto:guidogiamba@gmail.com">guidogiamba@gmail.com</a>
-<div class="pf-links"><a href="https://www.linkedin.com/in/guidogiamba/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="/assets/cv/Guido-Giambartolomei-CV-ES.pdf" target="_blank" rel="noopener">CV ↓</a></div></div>
-<div class="pf-bottom"><span>© 2026 Guido Giambartolomei</span><span>Las marcas e imágenes de los proyectos pertenecen a sus respectivos dueños.</span></div>
-</div></footer>
+</section></div></section><section class="page" id="writing" aria-labelledby="h-writing"><div class="sheet-bar" style="background:#FF6B4A;color:#14140F"><nav class="tabs" aria-label="Secciones"><a class="tab-b" href="#work" aria-label="Trabajos" title="Trabajos">UX</a><a class="tab-b" href="#apps" aria-label="Mis apps" title="Mis apps">&lt;/&gt;</a><a class="tab-b" href="#writing" aria-label="Lo que escribo" title="Lo que escribo" aria-current=page>“Aa”</a><a class="tab-b" href="#experience" aria-label="Experiencia" title="Experiencia">+7</a></nav><a class="x" href="#_">Cerrar ✕</a></div><div class="page-in" tabindex="-1"><h2 id="h-writing">Lo que escribo</h2><div class="writing"><div class="pieces"><a class="piece" href="https://www.421.news/es/decompilacion-juegos/" target="_blank" rel="noopener"><p class="eyebrow">Revista 421, 2026</p><h3>“Qué está pasando con la decompilación de videojuegos”</h3><p>Por qué los agentes de IA hacen que abrir el código de un juego sea tanto más rápido, de los mashups imposibles al GTA VI en PC.</p><span class="more">Leer nota ↗</span></a><a class="piece" href="https://www.revistaanfibia.com/coscu-el-senor-twitch/" target="_blank" rel="noopener"><p class="eyebrow">Revista Anfibia, 2020</p><h3>“Coscu, el Señor Twitch”</h3><p>Crónica larga sobre el streamer más grande de Argentina y cómo Twitch se volvió una escena.</p><span class="more">Leer nota ↗</span></a><a class="piece" href="https://www.421.news/es/gta-vi-claves-de-un-lanzamiento-que-ya-es-historia/" target="_blank" rel="noopener"><p class="eyebrow">Revista 421, 2026</p><h3>“GTA VI: claves de un lanzamiento que ya es historia”</h3><p>Un análisis del lanzamiento de GTA VI, escrito con Julio Alonso.</p><span class="more">Leer nota ↗</span></a></div><h3 class="mini-h">Columnas y colaboraciones</h3><div class="cols"><div class="col"><p class="eyebrow">2026 – presente</p><h3>Revista 421</h3><p>Notas sobre videojuegos y cultura.</p><ul class=links><li><a href="https://www.421.news/author/guido-giambartolomei/" target="_blank" rel="noopener">Todas mis notas ↗</a></li></ul></div><div class="col"><p class="eyebrow">2020</p><h3>Revista Anfibia</h3><p>Crónica larga sobre el streamer más grande de Argentina y la escena de Twitch.</p></div><div class="col"><p class="eyebrow">2020 – 2021</p><h3>Infobae</h3><p>Columna semanal sobre la industria de los videojuegos, explicando noticias y tendencias para un público general.</p></div><div class="col"><p class="eyebrow">2017 – 2018</p><h3>Revista USERS</h3><p>Columnas mensuales de videojuegos y de Linux en una revista de tecnología en papel, con una nota de tapa (diciembre de 2017).</p></div></div><h3 class="mini-h">Académico</h3><ul class="acad"><li>“Sub-videogames as new games” (2025). Paper presentado en el congreso de la International Communication Association (ICA).</li><li>“Speedruns como meta-videojuegos” (2020). Ensayo sobre las comunidades de speedrunning, Ludorama.</li><li>“Hacia una algoritmización de los sentimientos” (2016). Ponencia en el Congreso Internacional de Humanidades Digitales, Buenos Aires.</li></ul></div></div></section><section class="page" id="experience" aria-labelledby="h-experience"><div class="sheet-bar" style="background:#14140F;color:#F6F5F1"><nav class="tabs" aria-label="Secciones"><a class="tab-b" href="#work" aria-label="Trabajos" title="Trabajos">UX</a><a class="tab-b" href="#apps" aria-label="Mis apps" title="Mis apps">&lt;/&gt;</a><a class="tab-b" href="#writing" aria-label="Lo que escribo" title="Lo que escribo">“Aa”</a><a class="tab-b" href="#experience" aria-label="Experiencia" title="Experiencia" aria-current=page>+7</a></nav><a class="x" href="#_">Cerrar ✕</a></div><div class="page-in" tabindex="-1"><h2 id="h-experience">Experiencia</h2><div class="exps"><div class="exp"><span class="yrs">2025 – 2026</span><div class="who"><div><h3>UX Designer</h3><p class="co">itti · ueno bank</p></div></div><p>Equipo core de la home de la app, B2C y B2B. Wrapped de fin de año, la nueva home, gestión de accesos para empresas y content design en el design system.</p></div><div class="exp"><span class="yrs">2023 – 2025</span><div class="who"><div><h3>UX Researcher</h3><p class="co">Etermax</p></div></div><p>Research evaluativo y generativo para UX y Producto en Preguntados y Word Crack: personas, monetización, encuestas in-game y usabilidad.</p></div><div class="exp"><span class="yrs">2022</span><div class="who"><div><h3>UX Content Designer</h3><p class="co">Etermax</p></div></div><p>UX writing en inglés para Preguntados: diálogos, copy, CTAs, guías de contenido y localización.</p></div><div class="exp"><span class="yrs">2019 – 2022</span><div class="who"><div><h3>Research Data Analyst</h3><p class="co">Neuronal</p></div></div><p>Research de social listening para marcas de consumo: recolección de datos con Python y SQL, dashboards e informes de tendencias.</p></div><div class="exp"><span class="yrs">2025 – presente</span><div class="who"><div><h3>Docente, Taller de Diseño de Videojuegos</h3><p class="co">UADE</p></div></div><p>Diseño de juegos para estudiantes de segundo año de diseño: mecánicas, feedback loops y core loops.</p></div></div><div class="cols3"><div><h3 class="mini-h">Especialidades</h3><ul><li>Investigación cualitativa y cuantitativa</li><li>Tests de usabilidad y entrevistas</li><li>Encuestas, segmentación y NPS / CSAT</li><li>Diseño de interacción y flujos</li><li>Content design y arquitectura de información</li><li>Análisis de datos con SQL y dashboards</li></ul></div><div><h3 class="mini-h">Formación</h3><ul><li>Licenciatura en Comunicación Social · UBA · 2013–2020</li><li>Diplomatura en UX Research · Educación IT · 2024</li><li>Curso de Product Owner · Educación IT · 2024</li></ul></div><div><h3 class="mini-h">Idiomas y herramientas</h3><ul><li>Español: nativo · Inglés: C2 (Cambridge CPE)</li><li>Figma, FigJam, Miro, Maze, Useberry, PlaytestCloud</li><li>SQL, Amplitude, Tableau, Braze, Jira, Notion</li><li>Claude Code, NotebookLM</li></ul></div></div></div></section>
+<script>
+addEventListener("touchstart", () => {}, { passive: true });  // así :active inclina la carita en iPhone
+addEventListener("keydown", e => { if (e.key === "Escape" && location.hash.length > 2) location.hash = "_"; });
+addEventListener("hashchange", () => document.querySelector(".page:target .page-in")?.focus({ preventScroll: true }));
+</script>
 </body>
 </html>
