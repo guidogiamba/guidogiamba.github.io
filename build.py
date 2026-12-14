@@ -246,6 +246,35 @@ def rss():
             f"<link>{SITE['url']}blog/</link><description>Notes on research, games and products</description>{items}</channel></rss>\n")
 
 
+def zoom(src, alt, t, lazy=False):
+    """Imagen de un caso que se amplía en la misma página. Sin JS, el link abre la imagen."""
+    en = t is UI["en"]
+    label = ("Enlarge" if en else "Ampliar") + (f": {alt}" if alt else (" image" if en else " imagen"))
+    load = ' loading="lazy"' if lazy else ""
+    return f'<a class="zoom" href="{src}" aria-label="{html.escape(label)}"><img src="{src}" alt="{html.escape(alt)}"{load}></a>'
+
+
+def viewer(lang):
+    es = lang == "es"
+    return f"""<dialog id="viewer" aria-label="{'Imagen ampliada' if es else 'Enlarged image'}">
+<div class="v-bar"><span>{'Tocá la imagen para acercar o alejar' if es else 'Tap the image to zoom in or out'}</span><button type="button" autofocus>{'Cerrar' if es else 'Close'} ✕</button></div>
+<div class="v-scroll"><img alt=""></div>
+</dialog>
+<script>
+(() => {{
+  const d = document.getElementById("viewer"), img = d.querySelector("img");
+  document.querySelectorAll("a.zoom").forEach(a => a.addEventListener("click", e => {{
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    img.src = a.href; img.alt = a.querySelector("img").alt; img.classList.remove("full");
+    d.showModal(); d.querySelector(".v-scroll").scrollTo(0, 0);
+  }}));
+  img.addEventListener("click", () => img.classList.toggle("full"));
+  d.querySelector("button").addEventListener("click", () => d.close());
+}})();
+</script>"""
+
+
 def render_blocks(blocks, t, pre):
     out = []
     for b in blocks:
@@ -260,7 +289,7 @@ def render_blocks(blocks, t, pre):
             out.append(f"<blockquote>{b[1]}</blockquote>")
         elif k == "img":
             cap = f"<figcaption>{b[2]}</figcaption>" if b[2] else ""
-            out.append(f'<figure><img src="{pre}assets/img/{b[1]}" alt="{html.escape(b[2])}" loading="lazy">{cap}</figure>')
+            out.append(f'<figure>{zoom(pre + "assets/img/" + b[1], b[2], t, lazy=True)}{cap}</figure>')
         elif k == "link":
             out.append(f'<p><a class="btn ghost" href="{b[1]}" target="_blank" rel="noopener">{t[b[2]]} ↗</a></p>')
     return "".join(out)
@@ -274,7 +303,7 @@ def case_page(c, lang, nxt):
     home_href = "../"
     alt = f"../../work/{c['slug']}.html" if lang == "es" else f"../es/work/{c['slug']}.html"
     tags = "".join(f"<span class=tag>{x}</span>" for x in d["tags"])
-    cover = f'<figure class="cover"><img src="{pre}assets/img/{c["cover"]}" alt=""></figure>' if c["cover"] else ""
+    cover = f'<figure class="cover">{zoom(pre + "assets/img/" + c["cover"], "", t)}</figure>' if c["cover"] else ""
     facts = [(t["company"], c["company"]), (t["role"], d["role"])]
     if c["year"]:
         facts.append((t["year"], c["year"]))
@@ -298,6 +327,7 @@ def case_page(c, lang, nxt):
 <a class="next" href="{nxt['slug']}.html"><span class="eyebrow">{t['next']}</span><span class="next-t">{nxt[lang]['title']}</span></a>
 </div>
 </main>
+{viewer(lang)}
 {footer(lang)}"""
     canonical = ("" if lang == "en" else "es/") + f"work/{c['slug']}.html"
     alt_abs = SITE["url"] + ("es/" if lang == "en" else "") + f"work/{c['slug']}.html"

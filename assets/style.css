@@ -368,3 +368,15 @@ button.pf-mail { background: none; border: 0; padding: 0; cursor: pointer; text-
 @keyframes chat-in { from { opacity: 0; transform: scale(.85); } }
 @keyframes msg-in { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) { .chat, .chat * { animation: none !important; } }
+
+/* ampliar imágenes de los casos */
+a.zoom { display: block; position: relative; cursor: zoom-in; }
+a.zoom::after { content: "⤢"; position: absolute; right: 10px; bottom: 10px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: #14140F; color: #fff; font: 400 17px/1 Helvetica, Arial, sans-serif; }
+#viewer { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #fff; color: #14140F; }
+#viewer[open] { display: flex; flex-direction: column; }
+#viewer .v-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 13px; }
+#viewer button { flex: none; min-height: 44px; padding: 0 16px; border: 2px solid #14140F; border-radius: 999px; background: none; color: inherit; font-weight: 700; cursor: pointer; }
+#viewer .v-scroll { flex: 1; overflow: auto; display: flex; padding: 12px; }
+#viewer img { margin: auto; width: 100%; height: auto; max-width: 1600px; cursor: zoom-in; }
+#viewer img.full { width: auto; max-width: none; cursor: zoom-out; }
+body:has(#viewer[open]) { overflow: hidden; }
