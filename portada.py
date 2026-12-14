@@ -87,17 +87,19 @@ body.doorsite{background:#F6F5F1;height:100vh;height:100dvh;display:flex;flex-di
 .tabs{display:flex;gap:8px}
 .tab-b{display:flex;align-items:center;justify-content:center;min-width:52px;height:40px;padding:0 10px;border-radius:999px;border:2px solid currentColor;text-decoration:none;font-size:16px;font-weight:700}
 .tab-b[aria-current]{background:#fff;color:#14140F;border-color:#fff}
-.sheet-bar .x{border-color:currentColor}.sheet-bar .x:hover{background:#fff;color:#14140F}
+.sheet-bar .x{gap:6px;border-color:currentColor}.sheet-bar .x:hover{background:#fff;color:#14140F}
 .page-in{flex:1}.page-in>*{max-width:1080px;margin-left:auto;margin-right:auto}
 @media (max-width:860px){
  .doorsite .face{width:52px;height:60px}
- .links-b{gap:16px;font-size:14px}.links-b .hide-m,.who-b span:not(.face){display:none}
+ .links-b{flex-wrap:wrap;justify-content:flex-end;gap:4px 14px;font-size:14px}.links-b>*{min-height:28px;display:flex;align-items:center}.who-b span:not(.face){display:none}
  .doors{flex-direction:column}
  .door{flex-direction:row-reverse;align-items:center;padding:8px 20px}
  .lab{flex:1}.lab b{font-size:23px}.lab small{font-size:13px}
  .glyph{font-size:clamp(34px,7vh,52px);transform-origin:right center}
  .page{width:100%;top:0;bottom:0}
- .tab-b{min-width:44px;height:36px;padding:0 6px;font-size:14px}.sheet-bar{padding:10px 12px}.tabs{gap:6px}
+ .sheet-bar{padding:8px 10px;gap:8px}.tabs{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+ .tab-b{min-width:0;height:40px;padding:0 2px;font-size:11.5px;line-height:1.1;text-align:center;border-radius:12px}
+ .x-t{display:none}.sheet-bar .x{min-width:36px;min-height:40px;padding:0;border-radius:12px}
 }
 /* pantallas angostas o bajas (celular apaisado): las puertas no se aplastan, la portada scrollea */
 @media (max-width:860px),(max-height:560px){
@@ -105,6 +107,7 @@ body.doorsite{background:#F6F5F1;height:100vh;height:100dvh;display:flex;flex-di
  .doors{flex:1 0 auto;min-height:auto}.door{min-height:170px}
 }
 @media (max-width:860px){.door{flex-shrink:0;flex-basis:auto;min-height:76px}}
+@media (max-width:340px){.doorsite .face{width:40px;height:46px}.links-b{column-gap:9px;font-size:13px}.tab-b{font-size:10.5px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 """
 
@@ -167,15 +170,15 @@ def home(lang):
         doors += (f'<a class="door" href="#{key}" style="background:{bg};color:{ink}"><span class="glyph" aria-hidden="true">{glyph}</span>'
                   f'<span class="lab"><b>{name}</b><small>{sub}</small></span></a>')
         tabs = "".join(
-            f'<a class="tab-b" href="#{k}" aria-label="{n[lang][0]}" title="{n[lang][0]}"{" aria-current=page" if k == key else ""}>{g}</a>'
-            for k, _, _, g, n in SECTIONS)
+            f'<a class="tab-b" href="#{k}"{" aria-current=page" if k == key else ""}>{n[lang][0]}</a>'
+            for k, _, _, _, n in SECTIONS)
         pages += (f'<section class="page" id="{key}" aria-labelledby="h-{key}"><div class="sheet-bar" style="background:{bg};color:{ink}">'
-                  f'<nav class="tabs" aria-label="{x["sections"]}">{tabs}</nav><a class="x" href="#_">{x["close"]} ✕</a></div>'
+                  f'<nav class="tabs" aria-label="{x["sections"]}">{tabs}</nav><a class="x" href="#_" aria-label="{x["close"]}"><span class="x-t">{x["close"]} </span>✕</a></div>'
                   f'<div class="page-in" tabindex="-1"><h2 id="h-{key}">{name}</h2>{BODIES[key](lang, pre)}</div></section>')
     body = f"""<style>{BASE_CSS}{DOORS_CSS}</style>
 <header class="top-b">
 <div class="top-row"><div class="who-b"><span class="face"><img src="{pre}assets/face-line.png" alt=""></span><span>{ROLE[lang]}</span></div>
-<nav class="links-b"><a href="{cv}" target="_blank" rel="noopener">CV ↓</a><a class="hide-m" href="{SITE['linkedin']}" target="_blank" rel="noopener">LinkedIn ↗</a><button type="button" class="write" popovertarget="chat">{x['write']}</button><a href="{other}">{x['other']}</a></nav></div>
+<nav class="links-b"><a href="{cv}" target="_blank" rel="noopener">CV ↓</a><a href="{SITE['linkedin']}" target="_blank" rel="noopener">LinkedIn ↗</a><button type="button" class="write" popovertarget="chat">{x['write']}</button><a href="{other}">{x['other']}</a></nav></div>
 <h1>{x['hello']}</h1>
 <p>{LEAD[lang]}</p>
 </header>
