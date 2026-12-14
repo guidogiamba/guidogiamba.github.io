@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cajonera</title>
+  <meta name="theme-color" content="#f1f4ef">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Cajonera">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png?v=6">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg?v=6">
+  <link rel="alternate icon" type="image/png" href="icons/icon-192.png?v=6">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700&display=swap">
+  <script>
+    // Antes de pintar, para que no parpadee: lo elegido a mano o lo del teléfono.
+    document.documentElement.dataset.theme = localStorage.getItem("guardado-tema")
+      || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- El recorte que usan los íconos animados: lo que entra en la caja deja de verse. -->
+  <svg class="defs" width="0" height="0" aria-hidden="true"><defs><clipPath id="inBox"><rect width="256" height="146"/></clipPath></defs></svg>
+  <main>
+    <header>
+      <h1 translate="no"><svg class="box-icon hoverable" viewBox="0 0 256 256" width="56" height="56" aria-hidden="true"><rect width="256" height="256" rx="58" fill="#00804A"/><g clip-path="url(#inBox)"><rect class="piece" x="98" y="50" width="60" height="60" rx="14" fill="#FFF"/></g><path class="drawer" d="M52 118H96Q98 146 128 146T160 118H204V196Q204 214 186 214H70Q52 214 52 196Z" fill="#FFF"/></svg>cajonera</h1>
+      <div class="header-actions">
+        <button id="searchToggle" type="button" class="ghost" aria-controls="search" aria-expanded="false" hidden></button>
+        <button id="theme" type="button" class="ghost"></button>
+      </div>
+    </header>
+
+    <p id="demo" class="banner" hidden>Modo de prueba: lo que guardes queda solo en este navegador</p>
+    <p id="message" class="banner" role="status" hidden></p>
+
+    <form id="login" novalidate hidden>
+      <div class="login-brand">
+        <svg class="box-icon hoverable" viewBox="0 0 256 256" width="96" height="96" aria-hidden="true"><rect width="256" height="256" rx="58" fill="#00804A"/><g clip-path="url(#inBox)"><rect class="piece" x="98" y="50" width="60" height="60" rx="14" fill="#FFF"/></g><path class="drawer" d="M52 118H96Q98 146 128 146T160 118H204V196Q204 214 186 214H70Q52 214 52 196Z" fill="#FFF"/></svg>
+        <p class="wordmark" translate="no">cajonera</p>
+      </div>
+      <h2>Qué bueno verte</h2>
+      <p class="login-lead">Ingresá tus datos para abrir tu cajonera</p>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" inputmode="email" placeholder="nombre@ejemplo.com" autocomplete="username" autocapitalize="none" required>
+      <label for="password">Contraseña</label>
+      <div class="password">
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button id="reveal" type="button" class="ghost" aria-pressed="false">Mostrar</button>
+      </div>
+      <p id="loginError" role="alert" hidden></p>
+      <button id="enter">Iniciar sesión</button>
+      <p class="login-note">Tus enlaces son privados: solo vos podés verlos</p>
+    </form>
+
+    <section id="app" hidden>
+      <h2 id="viewTitle" hidden></h2>
+      <p id="viewNote" class="view-note" hidden>Acá están los enlaces que marcaste como vistos.</p>
+      <div class="toolbar">
+        <input id="search" type="search" enterkeyhint="search" placeholder="Buscar en tus enlaces" aria-label="Buscar en tus enlaces" autocomplete="off" hidden>
+        <div class="viewbar">
+          <div id="sort" role="group" aria-label="Ordenar">
+            <button type="button" data-sort="mio">Mi orden</button>
+            <button type="button" data-sort="fecha">Fecha</button>
+            <button type="button" data-sort="cajon">Cajón</button>
+          </div>
+          <button id="reorder" type="button" aria-pressed="false" hidden></button>
+          <div id="layout" role="group" aria-label="Vista">
+            <button type="button" data-layout="list" aria-label="Ver como lista" title="Ver como lista"></button>
+            <button type="button" data-layout="grid" aria-label="Ver como cuadrícula" title="Ver como cuadrícula"></button>
+            <button type="button" data-layout="free" aria-label="Modo libre: acomodá los enlaces donde quieras" title="Modo libre: acomodá los enlaces donde quieras"></button>
+          </div>
+        </div>
+        <div class="drawerbar">
+          <button id="addDrawer" type="button" class="add-drawer"></button>
+          <nav id="filters" aria-label="Cajones"></nav>
+        </div>
+      </div>
+
+      <ul id="list"></ul>
+      <p id="empty" hidden>
+        <svg class="box-icon" viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="58" fill="#00804A"/><g clip-path="url(#inBox)"><rect class="piece" x="98" y="50" width="60" height="60" rx="14" fill="#FFF"/></g><path class="drawer" d="M52 118H96Q98 146 128 146T160 118H204V196Q204 214 186 214H70Q52 214 52 196Z" fill="#FFF"/></svg>
+        <span id="emptyText"></span><button id="elsewhere" type="button" class="ghost" hidden></button></p>
+
+      <div id="profile" hidden>
+        <div class="panel">
+          <span class="panel-label">Tu cuenta</span>
+          <p id="account"></p>
+        </div>
+        <div class="panel">
+          <label class="switch">
+            <span><strong>Cajones automáticos</strong>
+              <small>Arman solos un cajón según el tipo de enlace: YouTube, Repos, Notas y demás.</small></span>
+            <input id="autoDrawers" type="checkbox" role="switch">
+          </label>
+        </div>
+        <div id="shortcut" class="panel">
+          <h3>Guardar desde el iPhone</h3>
+          <p>Copiá tu clave y pegala en el Atajo. Es personal: con ella se pueden guardar enlaces en tu cuenta.</p>
+          <button id="copyToken" type="button" class="ghost">Copiar clave</button>
+          <details>
+            <summary>Cómo armar el Atajo</summary>
+            <ol>
+              <li>En la app <b>Atajos</b>, creá uno nuevo llamado “Cajonera”.</li>
+              <li>En sus detalles, activá <b>Mostrar en la hoja para compartir</b> y que reciba URL y texto.</li>
+              <li>Agregá la acción <b>Obtener contenido de URL</b> y pegá la dirección de abajo.</li>
+              <li>Método <b>POST</b>. Encabezado <b>apikey</b> con la apikey de abajo.</li>
+              <li>Cuerpo <b>JSON</b> con dos textos: <b>p_token</b> (tu clave) y <b>p_url</b> (Entrada del atajo).</li>
+              <li>Sumá <b>Mostrar notificación</b> con el resultado.</li>
+            </ol>
+            <div class="copies">
+              <button id="copyUrl" type="button" class="ghost">Copiar dirección</button>
+              <button id="copyKey" type="button" class="ghost">Copiar apikey</button>
+            </div>
+          </details>
+        </div>
+        <button id="logout" type="button" class="ghost" hidden>Cerrar sesión</button>
+      </div>
+    </section>
+  </main>
+
+  <nav id="menu" aria-label="Menú" hidden>
+    <button type="button" data-view="pending" data-icon="home">Inicio</button>
+    <button type="button" data-view="drawers" data-icon="drawer">Cajones</button>
+    <button type="button" data-view="history" data-icon="history">Historial</button>
+    <button type="button" data-view="profile" data-icon="user">Perfil</button>
+  </nav>
+
+  <button id="fab" type="button" aria-label="Agregar enlace" title="Agregar enlace" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    <span>Agregar enlace</span>
+  </button>
+
+  <dialog id="sheet" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <h2 id="sheetTitle"></h2>
+      <button id="close" type="button" class="ghost">Cerrar</button>
+    </div>
+        <form id="add" novalidate>
+      <button id="paste" type="button" autofocus>Pegar el enlace que copiaste</button>
+      <input name="url" type="url" inputmode="url" placeholder="O escribilo acá" autocomplete="off" aria-label="Enlace" aria-describedby="sheetError">
+      <button class="ghost">Guardar</button>
+    </form>
+
+    <div id="drawers" role="group" aria-label="Cajones" hidden></div>
+
+    <form id="newDrawer" hidden>
+      <input name="drawer" placeholder="Ej.: Recetas" maxlength="30" autocomplete="off" aria-label="Nombre del cajón">
+      <p class="meta">Los enlaces que nombren el cajón en el título o la dirección entran solos.</p>
+      <button>Crear cajón</button>
+    </form>
+
+    <form id="comment" hidden>
+      <p id="commentUrl" class="meta"></p>
+      <input name="note" placeholder="¿Por qué lo guardaste? (opcional)" autocomplete="off" maxlength="500" aria-label="Comentario">
+      <button>Listo</button>
+    </form>
+
+    <p id="sheetError" role="alert" hidden></p>
+  </dialog>
+
+  <input id="previewFile" type="file" accept="image/*" hidden>
+  <!-- Solo se ve mientras se arrastra un enlace; "Cambiar de cajón" hace lo mismo con teclado. -->
+  <div id="tray" hidden aria-hidden="true"><p>Soltalo en un cajón</p><div></div></div>
+  <p id="ghost" hidden aria-hidden="true"></p>
+
+  <div id="toast" role="status" hidden><span></span><button id="undo" type="button" hidden>Deshacer</button></div>
+  <script src="seed.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

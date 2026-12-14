@@ -5,6 +5,7 @@ from content import SITE, UI, HOW, EXPERIENCE, SKILLS, EDUCATION, LANGS, WRITING
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 from blog import load_posts, nice_date
+from cajonera_content import DECISIONS
 POSTS = load_posts()
 from explore import theme_decks
 import hashlib
@@ -61,6 +62,7 @@ def header(lang, depth, alt_href, home):
     links = [f'<a href="{home}#{a}">{n}</a>' for a, n in zip(ANCHORS, t["nav"])]
     if POSTS:
         links.insert(2, f'<a href="{home}blog/">{t["blog"]}</a>')
+    links.insert(1, f'<a href="{home}#apps">{"My apps" if lang == "en" else "Mis apps"}</a>')
     links = "".join(links)
     return f"""<header class="top"><div class="wrap top-in">
 <a class="brand" href="{home}" aria-label="Home"><img src="{pre}assets/face.png" alt="">Guido Giambartolomei</a>
@@ -98,6 +100,64 @@ def card(c, lang, pre):
 {outcome}
 <span class="more">{t['case_cta']}</span>
 </div></a>"""
+
+
+def cajonera_section(lang, pre):
+    """Cajonera como sección propia: para qué sirve y la app para usar, en un celular y una compu."""
+    es = lang == "es"
+    x = lambda en, sp: sp if es else en
+    steps = [
+        (x("Save it on your phone", "Guardalo en el celu"), x("From the share menu, without typing anything.", "Desde el menú de compartir, sin escribir nada.")),
+        (x("Open it on your computer", "Abrilo en la compu"), x("It is already there, sorted into its drawer.", "Ya está ahí, ordenado en su cajón.")),
+        (x("Mark it as seen", "Marcalo como visto"), x("It leaves the list and stays in your history.", "Sale de la lista y queda en el historial.")),
+    ]
+    items = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in steps)
+    phone, desk = x("Phone", "Celular"), x("Computer", "Compu")
+    return f"""<section id="apps" class="wrap sec">
+<div class="sec-h"><h2>{x("My apps", "Mis apps")}</h2></div>
+<div class="app-intro"><h3><img src="{pre}assets/img/cajonera-icon.svg" alt="">Cajonera</h3>
+<p>{x("I designed this app and I use it every day to pass links between my devices: computer, tablet and iPhone.", "Es una app que diseñé yo y que uso todos los días para pasarme links entre mis dispositivos: la computadora, la tablet y el iPhone.")}</p>
+<p>{x("It started from a need of my own: I kept sending myself links to open them on another screen. So I built it for myself.", "Nació de una necesidad propia: me la pasaba mandándome links para abrirlos en otra pantalla. Por eso me la armé para mí.")}</p></div>
+<ol class="steps">{items}</ol>
+<p class="try">{x("Try the demo: add a link on the phone and watch it appear on the computer.", "Probá la demo: agregá un enlace en el celular y mirá cómo aparece en la compu.")}</p>
+<div class="devices">
+<figure class="dev-phone"><div class="screen"><iframe src="{pre}cajonera/" title="Cajonera, {phone}" loading="lazy" allow="clipboard-read; clipboard-write"></iframe></div><figcaption>{phone}</figcaption></figure>
+<figure class="dev-desk"><div class="screen"><iframe src="{pre}cajonera/" title="Cajonera, {desk}" loading="lazy" tabindex="-1"></iframe></div><figcaption>{desk}</figcaption></figure>
+</div>
+<p class="demo-note">{x("This is a demo with sample links, in Spanish. Both screens share your browser's storage; in the real app they sync through your account.", "Es una demo con enlaces de ejemplo. Las dos pantallas comparten el almacenamiento de tu navegador; en la app real se sincronizan con tu cuenta.")}</p>
+<div class="btns"><a class="btn ghost" href="{pre}cajonera/" target="_blank" rel="noopener">{x("Open full screen", "Abrir en pantalla completa")} ↗</a><a class="textlink" href="cajonera-{x("design", "diseno")}.html">{x("How I designed it", "Cómo la diseñé")}</a></div>
+<script>
+// La pantalla de compu se arma a 1000 px y se achica hasta entrar.
+(() => {{ const box = document.querySelector(".dev-desk .screen"), f = box.firstElementChild;
+  new ResizeObserver(() => {{ const k = box.clientWidth / 1000; f.style.transform = `scale(${{k}})`; f.style.height = `${{box.clientHeight / k}}px`; }}).observe(box); }})();
+</script>
+</section>"""
+
+
+def decisions_page(lang):
+    t = UI[lang]
+    d = DECISIONS[lang]
+    es = lang == "es"
+    depth = 1 if es else 0
+    pre = "../" * depth
+    name = "cajonera-diseno.html" if es else "cajonera-design.html"
+    alt = "../cajonera-design.html" if es else "es/cajonera-diseno.html"
+    back = "Volver a Cajonera" if es else "Back to Cajonera"
+    body = f"""{header(lang, depth, alt, "./")}
+<main class="case">
+<div class="wrap narrow">
+<a class="back" href="./#apps">← {back}</a>
+<h1>{d['title']}</h1>
+<p class="lede">{d['summary']}</p>
+</div>
+<article class="wrap narrow prose">
+{render_blocks(d["blocks"], t, pre)}
+</article>
+</main>
+{footer(lang)}"""
+    canonical = ("es/" if es else "") + name
+    alt_abs = SITE["url"] + ("cajonera-design.html" if es else "es/cajonera-diseno.html")
+    return page(lang, f"{d['title']} · Guido Giambartolomei", d["summary"], body, depth, alt_abs, canonical)
 
 
 def home(lang):
@@ -142,7 +202,7 @@ def home(lang):
 <div class="sec-h by-theme"><h2 class="sub-h">{t['theme_h']}</h2><p>{t['theme_sub']}</p></div>
 {theme_decks(lang, apre, "work/")}
 </section>
-
+{cajonera_section(lang, apre)}
 <section id="writing" class="writing">
 <div class="wrap">
 <div class="sec-h"><p class="eyebrow">{t['writing_h']}</p><h2 class="lead">{WRITING_LEAD[lang]}</h2><p>{t['writing_sub']}</p></div>
@@ -242,15 +302,9 @@ def rss():
             f"<link>{SITE['url']}blog/</link><description>Notes on research, games and products</description>{items}</channel></rss>\n")
 
 
-def case_page(c, lang, nxt):
-    t = UI[lang]
-    d = c[lang]
-    depth = 1 if lang == "en" else 2
-    pre = "../" * depth
-    home_href = "../"
-    alt = f"../../work/{c['slug']}.html" if lang == "es" else f"../es/work/{c['slug']}.html"
+def render_blocks(blocks, t, pre):
     out = []
-    for b in d["blocks"]:
+    for b in blocks:
         k = b[0]
         if k == "h":
             out.append(f"<h2>{b[1]}</h2>")
@@ -265,6 +319,16 @@ def case_page(c, lang, nxt):
             out.append(f'<figure><img src="{pre}assets/img/{b[1]}" alt="{html.escape(b[2])}" loading="lazy">{cap}</figure>')
         elif k == "link":
             out.append(f'<p><a class="btn ghost" href="{b[1]}" target="_blank" rel="noopener">{t[b[2]]} ↗</a></p>')
+    return "".join(out)
+
+
+def case_page(c, lang, nxt):
+    t = UI[lang]
+    d = c[lang]
+    depth = 1 if lang == "en" else 2
+    pre = "../" * depth
+    home_href = "../"
+    alt = f"../../work/{c['slug']}.html" if lang == "es" else f"../es/work/{c['slug']}.html"
     tags = "".join(f"<span class=tag>{x}</span>" for x in d["tags"])
     cover = f'<figure class="cover"><img src="{pre}assets/img/{c["cover"]}" alt=""></figure>' if c["cover"] else ""
     facts = [(t["company"], c["company"]), (t["role"], d["role"])]
@@ -284,7 +348,7 @@ def case_page(c, lang, nxt):
 </div>
 <div class="wrap wide">{cover}</div>
 <article class="wrap narrow prose">
-{''.join(out)}
+{render_blocks(d["blocks"], t, pre)}
 </article>
 <div class="wrap narrow">
 <a class="next" href="{nxt['slug']}.html"><span class="eyebrow">{t['next']}</span><span class="next-t">{nxt[lang]['title']}</span></a>
@@ -311,6 +375,7 @@ if __name__ == "__main__":
         os.remove(os.path.join(ROOT, "feed.xml"))
     for lang, base in (("en", ""), ("es", "es/")):
         write(base + "index.html", home(lang))
+        write(base + ("cajonera-diseno.html" if lang == "es" else "cajonera-design.html"), decisions_page(lang))
         for i, c in enumerate(CASES):
             write(f"{base}work/{c['slug']}.html", case_page(c, lang, CASES[(i + 1) % len(CASES)]))
         if POSTS:

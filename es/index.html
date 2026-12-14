@@ -19,13 +19,13 @@
 <meta property="og:image:alt" content="Guido Giambartolomei · UX Researcher & Designer">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=6febf972">
+<link rel="stylesheet" href="../assets/style.css?v=4a69aaf7">
 </head>
 <body>
 <header class="top"><div class="wrap top-in">
 <a class="brand" href="./" aria-label="Home"><img src="../assets/face.png" alt="">Guido Giambartolomei</a>
-<nav class="nav"><a href="./#work">Proyectos</a><a href="./#writing">Escritura</a><a href="./#experience">Experiencia</a><a href="./#contact">Contacto</a><a class="lang" href="../">English</a><a class="cv" href="../assets/cv/Guido-Giambartolomei-CV-ES.pdf" target="_blank" rel="noopener">CV ↓</a></nav>
-</div><nav class="subnav wrap" aria-label="Secciones"><a href="./#work">Proyectos</a><a href="./#writing">Escritura</a><a href="./#experience">Experiencia</a><a href="./#contact">Contacto</a></nav></header>
+<nav class="nav"><a href="./#work">Proyectos</a><a href="./#apps">Mis apps</a><a href="./#writing">Escritura</a><a href="./#experience">Experiencia</a><a href="./#contact">Contacto</a><a class="lang" href="../">English</a><a class="cv" href="../assets/cv/Guido-Giambartolomei-CV-ES.pdf" target="_blank" rel="noopener">CV ↓</a></nav>
+</div><nav class="subnav wrap" aria-label="Secciones"><a href="./#work">Proyectos</a><a href="./#apps">Mis apps</a><a href="./#writing">Escritura</a><a href="./#experience">Experiencia</a><a href="./#contact">Contacto</a></nav></header>
 <main>
 <section class="hero wrap">
 <h1>Hola, soy Guido Giambartolomei</h1>
@@ -108,11 +108,29 @@
 })();
 </script>
 </section>
-
+<section id="apps" class="wrap sec">
+<div class="sec-h"><h2>Mis apps</h2></div>
+<div class="app-intro"><h3><img src="../assets/img/cajonera-icon.svg" alt="">Cajonera</h3>
+<p>Es una app que diseñé yo y que uso todos los días para pasarme links entre mis dispositivos: la computadora, la tablet y el iPhone.</p>
+<p>Nació de una necesidad propia: me la pasaba mandándome links para abrirlos en otra pantalla. Por eso me la armé para mí.</p></div>
+<ol class="steps"><li><b>Guardalo en el celu</b><span>Desde el menú de compartir, sin escribir nada.</span></li><li><b>Abrilo en la compu</b><span>Ya está ahí, ordenado en su cajón.</span></li><li><b>Marcalo como visto</b><span>Sale de la lista y queda en el historial.</span></li></ol>
+<p class="try">Probá la demo: agregá un enlace en el celular y mirá cómo aparece en la compu.</p>
+<div class="devices">
+<figure class="dev-phone"><div class="screen"><iframe src="../cajonera/" title="Cajonera, Celular" loading="lazy" allow="clipboard-read; clipboard-write"></iframe></div><figcaption>Celular</figcaption></figure>
+<figure class="dev-desk"><div class="screen"><iframe src="../cajonera/" title="Cajonera, Compu" loading="lazy" tabindex="-1"></iframe></div><figcaption>Compu</figcaption></figure>
+</div>
+<p class="demo-note">Es una demo con enlaces de ejemplo. Las dos pantallas comparten el almacenamiento de tu navegador; en la app real se sincronizan con tu cuenta.</p>
+<div class="btns"><a class="btn ghost" href="../cajonera/" target="_blank" rel="noopener">Abrir en pantalla completa ↗</a><a class="textlink" href="cajonera-diseno.html">Cómo la diseñé</a></div>
+<script>
+// La pantalla de compu se arma a 1000 px y se achica hasta entrar.
+(() => { const box = document.querySelector(".dev-desk .screen"), f = box.firstElementChild;
+  new ResizeObserver(() => { const k = box.clientWidth / 1000; f.style.transform = `scale(${k})`; f.style.height = `${box.clientHeight / k}px`; }).observe(box); })();
+</script>
+</section>
 <section id="writing" class="writing">
 <div class="wrap">
 <div class="sec-h"><p class="eyebrow">Escritura y publicaciones</p><h2 class="lead">Publicado en Revista Anfibia, Infobae, Revista 421 y Revista USERS</h2><p>Antes de UX escribí sobre tecnología y videojuegos en medios gráficos y digitales. También hago investigación académica sobre juegos.</p></div>
-<div class="pieces"><a class="piece" href="https://www.revistaanfibia.com/coscu-el-senor-twitch/" target="_blank" rel="noopener"><p class="eyebrow">Revista Anfibia, 2020</p><h3>“Coscu, el Señor Twitch”</h3><p>Crónica larga sobre el streamer más grande de Argentina y cómo Twitch se volvió una escena.</p><span class="more">Leer nota ↗</span></a><a class="piece" href="https://www.421.news/es/gta-vi-claves-de-un-lanzamiento-que-ya-es-historia/" target="_blank" rel="noopener"><p class="eyebrow">Revista 421, 2026</p><h3>“GTA VI: claves de un lanzamiento que ya es historia”</h3><p>Un análisis del lanzamiento de GTA VI, escrito con Julio Alonso.</p><span class="more">Leer nota ↗</span></a></div>
+<div class="pieces"><a class="piece" href="https://www.421.news/es/decompilacion-juegos/" target="_blank" rel="noopener"><p class="eyebrow">Revista 421, 2026</p><h3>“Qué está pasando con la decompilación de videojuegos”</h3><p>Por qué los agentes de IA hacen que abrir el código de un juego sea tanto más rápido, de los mashups imposibles al GTA VI en PC.</p><span class="more">Leer nota ↗</span></a><a class="piece" href="https://www.revistaanfibia.com/coscu-el-senor-twitch/" target="_blank" rel="noopener"><p class="eyebrow">Revista Anfibia, 2020</p><h3>“Coscu, el Señor Twitch”</h3><p>Crónica larga sobre el streamer más grande de Argentina y cómo Twitch se volvió una escena.</p><span class="more">Leer nota ↗</span></a><a class="piece" href="https://www.421.news/es/gta-vi-claves-de-un-lanzamiento-que-ya-es-historia/" target="_blank" rel="noopener"><p class="eyebrow">Revista 421, 2026</p><h3>“GTA VI: claves de un lanzamiento que ya es historia”</h3><p>Un análisis del lanzamiento de GTA VI, escrito con Julio Alonso.</p><span class="more">Leer nota ↗</span></a></div>
 <h3 class="mini-h">Columnas y colaboraciones</h3>
 <div class="cols"><div class="col"><p class="eyebrow">2026 – presente</p><h3>Revista 421</h3><p>Notas sobre videojuegos y cultura.</p><ul class=links><li><a href="https://www.421.news/author/guido-giambartolomei/" target="_blank" rel="noopener">Todas mis notas ↗</a></li></ul></div><div class="col"><p class="eyebrow">2020</p><h3>Revista Anfibia</h3><p>Crónica larga sobre el streamer más grande de Argentina y la escena de Twitch.</p></div><div class="col"><p class="eyebrow">2020 – 2021</p><h3>Infobae</h3><p>Columna semanal sobre la industria de los videojuegos, explicando noticias y tendencias para un público general.</p></div><div class="col"><p class="eyebrow">2017 – 2018</p><h3>Revista USERS</h3><p>Columnas mensuales de videojuegos y de Linux en una revista de tecnología en papel, con una nota de tapa (diciembre de 2017).</p></div></div>
 <h3 class="mini-h">Académico</h3>

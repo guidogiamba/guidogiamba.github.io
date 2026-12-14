@@ -19,13 +19,13 @@
 <meta property="og:image:alt" content="Guido Giambartolomei · UX Researcher & Designer">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=6febf972">
+<link rel="stylesheet" href="assets/style.css?v=4a69aaf7">
 </head>
 <body>
 <header class="top"><div class="wrap top-in">
 <a class="brand" href="./" aria-label="Home"><img src="assets/face.png" alt="">Guido Giambartolomei</a>
-<nav class="nav"><a href="./#work">Work</a><a href="./#writing">Writing</a><a href="./#experience">Experience</a><a href="./#contact">Contact</a><a class="lang" href="es/">Español</a><a class="cv" href="assets/cv/Guido-Giambartolomei-CV-EN.pdf" target="_blank" rel="noopener">CV ↓</a></nav>
-</div><nav class="subnav wrap" aria-label="Secciones"><a href="./#work">Work</a><a href="./#writing">Writing</a><a href="./#experience">Experience</a><a href="./#contact">Contact</a></nav></header>
+<nav class="nav"><a href="./#work">Work</a><a href="./#apps">My apps</a><a href="./#writing">Writing</a><a href="./#experience">Experience</a><a href="./#contact">Contact</a><a class="lang" href="es/">Español</a><a class="cv" href="assets/cv/Guido-Giambartolomei-CV-EN.pdf" target="_blank" rel="noopener">CV ↓</a></nav>
+</div><nav class="subnav wrap" aria-label="Secciones"><a href="./#work">Work</a><a href="./#apps">My apps</a><a href="./#writing">Writing</a><a href="./#experience">Experience</a><a href="./#contact">Contact</a></nav></header>
 <main>
 <section class="hero wrap">
 <h1>Hi, I'm Guido Giambartolomei</h1>
@@ -108,11 +108,29 @@
 })();
 </script>
 </section>
-
+<section id="apps" class="wrap sec">
+<div class="sec-h"><h2>My apps</h2></div>
+<div class="app-intro"><h3><img src="assets/img/cajonera-icon.svg" alt="">Cajonera</h3>
+<p>I designed this app and I use it every day to pass links between my devices: computer, tablet and iPhone.</p>
+<p>It started from a need of my own: I kept sending myself links to open them on another screen. So I built it for myself.</p></div>
+<ol class="steps"><li><b>Save it on your phone</b><span>From the share menu, without typing anything.</span></li><li><b>Open it on your computer</b><span>It is already there, sorted into its drawer.</span></li><li><b>Mark it as seen</b><span>It leaves the list and stays in your history.</span></li></ol>
+<p class="try">Try the demo: add a link on the phone and watch it appear on the computer.</p>
+<div class="devices">
+<figure class="dev-phone"><div class="screen"><iframe src="cajonera/" title="Cajonera, Phone" loading="lazy" allow="clipboard-read; clipboard-write"></iframe></div><figcaption>Phone</figcaption></figure>
+<figure class="dev-desk"><div class="screen"><iframe src="cajonera/" title="Cajonera, Computer" loading="lazy" tabindex="-1"></iframe></div><figcaption>Computer</figcaption></figure>
+</div>
+<p class="demo-note">This is a demo with sample links, in Spanish. Both screens share your browser's storage; in the real app they sync through your account.</p>
+<div class="btns"><a class="btn ghost" href="cajonera/" target="_blank" rel="noopener">Open full screen ↗</a><a class="textlink" href="cajonera-design.html">How I designed it</a></div>
+<script>
+// La pantalla de compu se arma a 1000 px y se achica hasta entrar.
+(() => { const box = document.querySelector(".dev-desk .screen"), f = box.firstElementChild;
+  new ResizeObserver(() => { const k = box.clientWidth / 1000; f.style.transform = `scale(${k})`; f.style.height = `${box.clientHeight / k}px`; }).observe(box); })();
+</script>
+</section>
 <section id="writing" class="writing">
 <div class="wrap">
 <div class="sec-h"><p class="eyebrow">Writing & publications</p><h2 class="lead">Published in Revista Anfibia, Infobae, Revista 421 and Revista USERS</h2><p>Before UX, I wrote about technology and video games for print and digital media. I also do academic research on games. Most pieces are in Spanish.</p></div>
-<div class="pieces"><a class="piece" href="https://www.revistaanfibia.com/coscu-el-senor-twitch/" target="_blank" rel="noopener"><p class="eyebrow">Revista Anfibia, 2020</p><h3>“Coscu, el Señor Twitch”</h3><p>Long-form chronicle on Argentina's biggest streamer and how Twitch became a scene.</p><span class="more">Read ↗</span></a><a class="piece" href="https://www.421.news/en/gta-vi-keys-of-a-launch-that-is-already-history/" target="_blank" rel="noopener"><p class="eyebrow">Revista 421, 2026</p><h3>“GTA VI: keys of a launch that is already history”</h3><p>An analysis of the GTA VI launch, co-written with Julio Alonso.</p><span class="more">Read ↗</span></a></div>
+<div class="pieces"><a class="piece" href="https://www.421.news/en/decompilation-games/" target="_blank" rel="noopener"><p class="eyebrow">Revista 421, 2026</p><h3>“What's going on with video game decompilation”</h3><p>Why AI agents made it so much faster to open up a game's code, from impossible mashups to GTA VI on PC.</p><span class="more">Read ↗</span></a><a class="piece" href="https://www.revistaanfibia.com/coscu-el-senor-twitch/" target="_blank" rel="noopener"><p class="eyebrow">Revista Anfibia, 2020</p><h3>“Coscu, el Señor Twitch”</h3><p>Long-form chronicle on Argentina's biggest streamer and how Twitch became a scene.</p><span class="more">Read ↗</span></a><a class="piece" href="https://www.421.news/en/gta-vi-keys-of-a-launch-that-is-already-history/" target="_blank" rel="noopener"><p class="eyebrow">Revista 421, 2026</p><h3>“GTA VI: keys of a launch that is already history”</h3><p>An analysis of the GTA VI launch, co-written with Julio Alonso.</p><span class="more">Read ↗</span></a></div>
 <h3 class="mini-h">Columns and contributions</h3>
 <div class="cols"><div class="col"><p class="eyebrow">2026 – present</p><h3>Revista 421</h3><p>Articles on video games and culture.</p><ul class=links><li><a href="https://www.421.news/author/guido-giambartolomei/" target="_blank" rel="noopener">All my articles ↗</a></li></ul></div><div class="col"><p class="eyebrow">2020</p><h3>Revista Anfibia</h3><p>Long-form piece on Argentina's top streamer and the Twitch scene.</p></div><div class="col"><p class="eyebrow">2020 – 2021</p><h3>Infobae</h3><p>Weekly column on the video game industry, explaining news and trends to a general audience.</p></div><div class="col"><p class="eyebrow">2017 – 2018</p><h3>Revista USERS</h3><p>Monthly video game and Linux columns for a print tech magazine, including a cover story (December 2017).</p></div></div>
 <h3 class="mini-h">Academic</h3>
