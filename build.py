@@ -11,6 +11,7 @@ import hashlib
 LOGOS = {"itti": "itti.png", "Etermax": "etermax.svg", "UADE": "uade.png", "Neuronal": "neuronal.png"}
 CSS_V = hashlib.sha1(open(os.path.join(ROOT, "assets", "style.css"), "rb").read()).hexdigest()[:8]  # cache busting
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&display=swap">'
+OG_V = {l: hashlib.sha1(open(os.path.join(ROOT, "assets", f"og-{l}.png"), "rb").read()).hexdigest()[:8] for l in ("en", "es")}  # para que LinkedIn pida la imagen nueva
 ANCHORS = ["work", "writing", "experience", "contact"]  # #contact es el pie de cada página
 
 
@@ -40,7 +41,7 @@ def page(lang, title, desc, body, depth, alt_href, canonical):
 <link rel="icon" href="{pre}assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="{pre}assets/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="{pre}assets/apple-touch-icon.png">
-<meta property="og:image" content="{SITE['url']}assets/og-{lang}.png">
+<meta property="og:image" content="{SITE['url']}assets/og-{lang}.png?v={OG_V[lang]}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Guido Giambartolomei · UX Researcher & Designer">
