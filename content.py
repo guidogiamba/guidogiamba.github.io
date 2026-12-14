@@ -166,6 +166,9 @@ WRITING = {
 }
 
 WRITING["featured"] = [
+    {"outlet": "Revista 421 · 2026", "title": "What's going on with video game decompilation|Qué está pasando con la decompilación de videojuegos",
+     "desc": "Why AI agents made it so much faster to open up a game's code, from impossible mashups to GTA VI on PC.|Por qué los agentes de IA hacen que abrir el código de un juego sea tanto más rápido, de los mashups imposibles al GTA VI en PC.",
+     "url": "https://www.421.news/en/decompilation-games/|https://www.421.news/es/decompilacion-juegos/"},
     {"outlet": "Revista Anfibia · 2020", "title": "Coscu, el Señor Twitch",
      "desc": "Long-form chronicle on Argentina's biggest streamer and how Twitch became a scene.|Crónica larga sobre el streamer más grande de Argentina y cómo Twitch se volvió una escena.",
      "url": "https://www.revistaanfibia.com/coscu-el-senor-twitch/"},
