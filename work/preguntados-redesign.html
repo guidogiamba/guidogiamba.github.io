@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Guido Giambartolomei · UX Researcher & Designer">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=202eb678">
+<link rel="stylesheet" href="../assets/style.css?v=edf3d502">
 </head>
 <body>
 <header class="top"><div class="wrap top-in">
@@ -43,6 +43,23 @@
 <a class="next" href="trivia-challengers.html"><span class="eyebrow">Next project</span><span class="next-t">Trivia Challengers: why players didn't come back for round two</span></a>
 </div>
 </main>
+<dialog id="viewer" aria-label="Enlarged image">
+<div class="v-bar"><span>Tap the image to zoom in or out</span><button type="button" autofocus>Close ✕</button></div>
+<div class="v-scroll"><img alt=""></div>
+</dialog>
+<script>
+(() => {
+  const d = document.getElementById("viewer"), img = d.querySelector("img");
+  document.querySelectorAll("a.zoom").forEach(a => a.addEventListener("click", e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    img.src = a.href; img.alt = a.querySelector("img").alt; img.classList.remove("full");
+    d.showModal(); d.querySelector(".v-scroll").scrollTo(0, 0);
+  }));
+  img.addEventListener("click", () => img.classList.toggle("full"));
+  d.querySelector("button").addEventListener("click", () => d.close());
+})();
+</script>
 <footer id="contact" class="pop-foot"><div class="wrap">
 <div class="pf-cta"><p>Write to me</p><button type="button" class="pf-mail" popovertarget="chat">guidogiamba@gmail.com</button>
 <div class="pf-links"><a href="https://www.linkedin.com/in/guidogiamba/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="/assets/cv/Guido-Giambartolomei-CV-EN.pdf" target="_blank" rel="noopener">CV ↓</a></div></div>

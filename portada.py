@@ -12,7 +12,7 @@ SECTIONS = [
     ("writing", "#FF6B4A", "#14140F", "“Aa”",
      {"es": ("Lo que escribo", "Juegos, cultura y tecnología"), "en": ("Writing", "Games, culture and technology")}),
     ("experience", "#14140F", "#F6F5F1", "+7",
-     {"es": ("Experiencia", "+7 años entre fintech y videojuegos"), "en": ("Experience", "7+ years in fintech and games")}),
+     {"es": ("Experiencia", "+7 años en research y diseño de producto"), "en": ("Experience", "7+ years in research and product design")}),
 ]
 
 TEXT = {
@@ -99,6 +99,12 @@ body.doorsite{background:#F6F5F1;height:100vh;height:100dvh;display:flex;flex-di
  .page{width:100%;top:0;bottom:0}
  .tab-b{min-width:44px;height:36px;padding:0 6px;font-size:14px}.sheet-bar{padding:10px 12px}.tabs{gap:6px}
 }
+/* pantallas angostas o bajas (celular apaisado): las puertas no se aplastan, la portada scrollea */
+@media (max-width:860px),(max-height:560px){
+ body.doorsite{height:auto;min-height:100vh;min-height:100dvh;overflow:visible}
+ .doors{flex:1 0 auto;min-height:auto}.door{min-height:170px}
+}
+@media (max-width:860px){.door{flex-shrink:0;flex-basis:auto;min-height:76px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 """
 
