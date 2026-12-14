@@ -7,12 +7,11 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 from blog import load_posts, nice_date
 from cajonera_content import DECISIONS
 POSTS = load_posts()
-from explore import theme_decks
 import hashlib
 LOGOS = {"itti": "itti.png", "Etermax": "etermax.svg", "UADE": "uade.png", "Neuronal": "neuronal.png"}
 CSS_V = hashlib.sha1(open(os.path.join(ROOT, "assets", "style.css"), "rb").read()).hexdigest()[:8]  # cache busting
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&display=swap">'
-ANCHORS = ["work", "writing", "experience", "contact"]
+ANCHORS = ["work", "writing", "experience", "contact"]  # #contact es el pie de cada página
 
 
 def pick(s, lang):
@@ -59,7 +58,7 @@ def page(lang, title, desc, body, depth, alt_href, canonical):
 def header(lang, depth, alt_href, home):
     t = UI[lang]
     pre = "../" * depth
-    links = [f'<a href="{home}#{a}">{n}</a>' for a, n in zip(ANCHORS, t["nav"])]
+    links = [f'<a href="{"" if a == "contact" else home}#{a}">{n}</a>' for a, n in zip(ANCHORS, t["nav"])]
     if POSTS:
         links.insert(2, f'<a href="{home}blog/">{t["blog"]}</a>')
     links.insert(1, f'<a href="{home}#apps">{"My apps" if lang == "en" else "Mis apps"}</a>')
@@ -83,23 +82,6 @@ def footer(lang):
 
 def meta_line(c):
     return ", ".join(x for x in [c["company"].replace(" · ", ", "), c["year"]] if x)
-
-
-def card(c, lang, pre):
-    d = c[lang]
-    t = UI[lang]
-    href = f"{pre}work/{c['slug']}.html"
-    img = f'<img src="{pre if lang=="en" else "../"}assets/img/{c["cover"]}" alt="" loading="lazy">' if c["cover"] else ""
-    outcome = f'<p class="outcome">{d["outcome"]}</p>' if d["outcome"] else ""
-    return f"""<a class="card" href="{href}">
-<div class="card-img">{img}</div>
-<div class="card-body">
-<p class="eyebrow"><span>{meta_line(c)}</span><span class="m-role">{d['role']}</span></p>
-<h3>{d['title']}</h3>
-<p>{d['summary']}</p>
-{outcome}
-<span class="more">{t['case_cta']}</span>
-</div></a>"""
 
 
 def cajonera_section(lang, pre):
@@ -158,79 +140,6 @@ def decisions_page(lang):
     canonical = ("es/" if es else "") + name
     alt_abs = SITE["url"] + ("cajonera-design.html" if es else "es/cajonera-diseno.html")
     return page(lang, f"{d['title']} · Guido Giambartolomei", d["summary"], body, depth, alt_abs, canonical)
-
-
-def home(lang):
-    t = UI[lang]
-    depth = 0 if lang == "en" else 1
-    pre = "" if lang == "en" else ""  # work/ is relative to the language root
-    alt = "es/" if lang == "en" else "../"
-    homehref = "./"
-    feats = "".join(card(c, lang, pre) for c in CASES if c["featured"])
-    others = "".join(
-        f'<a class="row" href="work/{c["slug"]}.html"><span class="row-t">{c[lang]["title"]}</span><span class="row-m">{meta_line(c)}</span><span class="row-d">{c[lang]["summary"]}</span><span class="arrow">→</span></a>'
-        for c in CASES if not c["featured"])
-    apre = "" if lang == "en" else "../"
-    def logo(co):
-        f = next((v for k, v in LOGOS.items() if co.startswith(k)), None)
-        inner = f'<img src="{apre}assets/logos/{f}" alt="">' if f else f'<span>{co[0]}</span>'
-        return f'<span class="logo">{inner}</span>'
-    exp = "".join(f'<div class="exp"><span class="yrs">{y}</span><div class="who">{logo(co)}<div><h3>{r}</h3><p class="co">{co}</p></div></div><p>{d}</p></div>' for y, r, co, d in EXPERIENCE[lang])
-    lst = lambda xs: "<ul>" + "".join(f"<li>{x}</li>" for x in xs) + "</ul>"
-    feat_w = "".join(
-        f'<a class="piece" href="{pick(w["url"], lang)}" target="_blank" rel="noopener"><p class="eyebrow">{w["outlet"].replace(" · ", ", ")}</p>'
-        f'<h3>“{pick(w["title"], lang)}”</h3><p>{pick(w["desc"], lang)}</p><span class="more">{t["read"]} ↗</span></a>'
-        for w in WRITING["featured"])
-    jour = ""
-    for w in WRITING["journalism"]:
-        links = "".join(f'<li><a href="{pick(u, lang)}" target="_blank" rel="noopener">{pick(l, lang)} ↗</a></li>' for l, u in w["links"] if "421.news/author" in u)
-        jour += f'<div class="col"><p class="eyebrow">{pick(w["years"], lang)}</p><h3>{w["outlet"]}</h3><p>{pick(w["desc"], lang)}</p>{"<ul class=links>"+links+"</ul>" if links else ""}</div>'
-    acad = "".join(f'<li>{pick(a, lang)}</li>' for a, _ in WRITING["academic"])
-    body = f"""{header(lang, depth, alt, homehref)}
-<main>
-<section class="hero wrap">
-<h1>{t['hero_h']}</h1>
-<p class="hero-role">{t['hero_role']}</p>
-<p class="hero-sub">{t['hero_sub']}</p>
-<div class="btns"><a class="btn" href="#work">{t['cta_work']}</a><a class="btn ghost" href="#writing">{t['cta_writing']}</a><a class="textlink" href="{SITE['linkedin']}" target="_blank" rel="noopener">LinkedIn ↗</a></div>
-<p class="hero-facts">{t['hero_facts']}</p>
-</section>
-
-<section id="work" class="wrap sec">
-<div class="sec-h"><h2>{t['featured_h']}</h2></div>
-<div class="cards">{feats}</div>
-<div class="sec-h by-theme"><h2 class="sub-h">{t['theme_h']}</h2><p>{t['theme_sub']}</p></div>
-{theme_decks(lang, apre, "work/")}
-</section>
-{cajonera_section(lang, apre)}
-<section id="writing" class="writing">
-<div class="wrap">
-<div class="sec-h"><p class="eyebrow">{t['writing_h']}</p><h2 class="lead">{WRITING_LEAD[lang]}</h2><p>{t['writing_sub']}</p></div>
-<div class="pieces">{feat_w}</div>
-<h3 class="mini-h">{t['columns']}</h3>
-<div class="cols">{jour}</div>
-<h3 class="mini-h">{t['academic']}</h3>
-<ul class="acad">{acad}</ul>
-</div>
-</section>
-{blog_home(lang)}
-<section id="experience" class="wrap sec">
-<div class="sec-h"><h2>{t['exp_h']}</h2></div>
-<div class="exps">{exp}</div>
-<div class="cols3">
-<div><h3 class="mini-h">{t['skills_h']}</h3>{lst(SKILLS[lang])}</div>
-<div><h3 class="mini-h">{t['edu_h']}</h3>{lst(EDUCATION[lang])}</div>
-<div><h3 class="mini-h">{t['lang_h']}</h3>{lst(LANGS[lang])}</div>
-</div>
-</section>
-
-
-</main>
-{footer(lang)}"""
-    desc = t["hero_sub"]
-    canonical = "" if lang == "en" else "es/"
-    alt_abs = SITE["url"] + ("es/" if lang == "en" else "")
-    return page(lang, f"Guido Giambartolomei · {t['title']}", desc, body, depth, alt_abs, canonical)
 
 
 def post_row(p, lang, href):
@@ -368,6 +277,7 @@ def write(rel, s):
 
 
 if __name__ == "__main__":
+    from portada import home
     import shutil  # rebuild the blog from scratch so a deleted post also disappears from the site
     for d in ("blog", "es/blog"):
         shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
