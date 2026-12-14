@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Guido Giambartolomei · UX Researcher & Designer">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&display=swap">
-<link rel="stylesheet" href="../../assets/style.css?v=4a69aaf7">
+<link rel="stylesheet" href="../../assets/style.css?v=202eb678">
 </head>
 <body>
 <header class="top"><div class="wrap top-in">
@@ -44,9 +44,36 @@
 </div>
 </main>
 <footer id="contact" class="pop-foot"><div class="wrap">
-<div class="pf-cta"><p>Escribime</p><a class="pf-mail" href="mailto:guidogiamba@gmail.com">guidogiamba@gmail.com</a>
+<div class="pf-cta"><p>Escribime</p><button type="button" class="pf-mail" popovertarget="chat">guidogiamba@gmail.com</button>
 <div class="pf-links"><a href="https://www.linkedin.com/in/guidogiamba/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="/assets/cv/Guido-Giambartolomei-CV-ES.pdf" target="_blank" rel="noopener">CV ↓</a></div></div>
 <div class="pf-bottom"><span>© 2026 Guido Giambartolomei</span><span>Las marcas e imágenes de los proyectos pertenecen a sus respectivos dueños.</span></div>
 </div></footer>
+<div id="chat" class="chat" popover aria-label="Contacto">
+<div class="chat-h"><img src="/assets/face-line.png" alt=""><b>Guido</b><button type="button" popovertarget="chat" popovertargetaction="hide" aria-label="Cerrar">✕</button></div>
+<p class="msg">¿Querés que hablemos?</p>
+<p class="msg">Mandame un correo a<b class="mail">guidogiamba@gmail.com</b></p>
+<button type="button" class="copy" data-done="Copiado ✓">Copiar mail</button>
+</div>
+<script>
+(() => {
+  const c = document.getElementById("chat"), copy = c.querySelector(".copy"), label = copy.textContent;
+  let from;
+  // El chat sale de donde se tocó: debajo del botón, o arriba si no entra.
+  document.addEventListener("click", e => { const b = e.target.closest('[popovertarget="chat"]'); if (b && !c.contains(b)) from = b; }, true);
+  c.addEventListener("toggle", e => {
+    if (e.newState !== "open" || !from) return;
+    copy.textContent = label;
+    const r = from.getBoundingClientRect(), w = c.offsetWidth, h = c.offsetHeight;
+    const below = r.bottom + 10 + h < innerHeight;
+    c.style.left = Math.max(12, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 12)) + "px";
+    c.style.top = Math.max(12, below ? r.bottom + 10 : r.top - h - 10) + "px";
+  });
+  copy.addEventListener("click", () => {
+    const mail = c.querySelector(".mail");
+    // Si el navegador no deja copiar, queda el mail seleccionado.
+    navigator.clipboard.writeText(mail.textContent).then(() => copy.textContent = copy.dataset.done, () => getSelection().selectAllChildren(mail));
+  });
+})();
+</script>
 </body>
 </html>

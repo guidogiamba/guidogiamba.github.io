@@ -1,6 +1,6 @@
 """Portada del sitio: cuatro puertas de color, y cada una abre su sección. La usa build.py."""
 from build import (CASES, EDUCATION, EXPERIENCE, LANGS, SITE, SKILLS, UI, WRITING,
-                   blog_home, cajonera_section, meta_line, page, pick)
+                   blog_home, cajonera_section, chat, meta_line, page, pick)
 from explore import TILES
 
 # (ancla, color, tinta, símbolo, {idioma: (nombre, bajada)})
@@ -43,12 +43,16 @@ BASE_CSS = """
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px 20px}
 .tile{text-decoration:none;display:block}.tile img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid var(--line);transition:transform .25s}
 .tile:hover img{transform:translateY(-4px)}.tile h3{font-size:18px;line-height:1.25;margin:10px 0 2px}.tile p{font-size:14px;color:var(--muted);margin:0}
-.page .writing{margin:0;padding:24px;border-radius:14px}.page .pieces{margin:0 0 36px}
+.page .pieces{margin:0 0 36px}
+.page .piece{background:#FFF1ED;border:1px solid #FFD3C9;color:var(--ink)}.page .piece:hover{border-color:#FF6B4A;background:#FFE7E1}
+.page .piece p:not(.eyebrow){color:var(--muted)}.page .piece .eyebrow{color:var(--muted)}.page .piece .more,.page .notes .links a{color:#A8321A}
 .page{display:none;position:fixed;z-index:20;flex-direction:column;overflow:hidden}
 .page-in{overflow:auto;overscroll-behavior:contain;padding:28px clamp(18px,4vw,44px) 48px}
 .page-in>h2{font-size:clamp(30px,4vw,44px);margin-bottom:20px}
 .page-in .wrap{padding:0;max-width:none}.page-in .sec{padding:0;margin:0}.page-in .sec-h>h2{display:none}
-.page .writing{margin:0;padding:24px;border-radius:14px}.page .pieces{margin:0 0 36px}
+.page .pieces{margin:0 0 36px}
+.page .piece{background:#FFF1ED;border:1px solid #FFD3C9;color:var(--ink)}.page .piece:hover{border-color:#FF6B4A;background:#FFE7E1}
+.page .piece p:not(.eyebrow){color:var(--muted)}.page .piece .eyebrow{color:var(--muted)}.page .piece .more,.page .notes .links a{color:#A8321A}
 .page-in #blog{margin-top:32px}.page-in #blog .sec-h>div>h2{display:block}
 .legal{margin:32px 0 0;font-size:13px;color:var(--muted)}
 """
@@ -62,7 +66,8 @@ body.doorsite{background:#F6F5F1;height:100vh;height:100dvh;display:flex;flex-di
 .face{flex:none;width:68px;height:78px;display:block}
 .face img{width:100%;height:100%;object-fit:contain;transform-origin:50% 80%;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
 .face:hover img,.face:active img{transform:rotate(-10deg)}
-.links-b{display:flex;gap:24px}.links-b a{text-decoration:none}.links-b a:hover{text-decoration:underline}
+.links-b .write{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}.links-b .write:hover{text-decoration:underline}
+.links-b{display:flex;align-items:center;gap:24px}.links-b a{text-decoration:none}.links-b a:hover{text-decoration:underline}
 .top-b h1{margin:clamp(12px,3.5vh,34px) 0 clamp(8px,2vh,18px);font-size:clamp(46px,min(9.6vw,15vh),124px);line-height:.92;letter-spacing:-.055em}
 .top-b p{margin:0;font-size:clamp(17px,min(2vw,3vh),25px);line-height:1.35;max-width:46ch}
 .doors{flex:1;display:flex;min-height:0}
@@ -122,7 +127,7 @@ def writing(lang, pre):
         cols += (f'<div class="col"><p class="eyebrow">{pick(w["years"], lang)}</p><h3>{w["outlet"]}</h3>'
                  f'<p>{pick(w["desc"], lang)}</p>{"<ul class=links>" + links + "</ul>" if links else ""}</div>')
     acad = "".join(f"<li>{pick(a, lang)}</li>" for a, _ in WRITING["academic"])
-    return (f'<div class="writing"><div class="pieces">{feat}</div><h3 class="mini-h">{TEXT[lang]["columns"]}</h3><div class="cols">{cols}</div>'
+    return (f'<div class="notes"><div class="pieces">{feat}</div><h3 class="mini-h">{TEXT[lang]["columns"]}</h3><div class="cols">{cols}</div>'
             f'<h3 class="mini-h">{t["academic"]}</h3><ul class="acad">{acad}</ul></div>{blog_home(lang)}')
 
 
@@ -162,15 +167,16 @@ def home(lang):
     body = f"""<style>{BASE_CSS}{DOORS_CSS}</style>
 <header class="top-b">
 <div class="top-row"><div class="who-b"><span class="face"><img src="{pre}assets/face-line.png" alt=""></span><span>{ROLE[lang]}</span></div>
-<nav class="links-b"><a href="{cv}" target="_blank" rel="noopener">CV ↓</a><a class="hide-m" href="{SITE['linkedin']}" target="_blank" rel="noopener">LinkedIn ↗</a><a href="mailto:{SITE['email']}">{x['write']}</a><a href="{other}">{x['other']}</a></nav></div>
+<nav class="links-b"><a href="{cv}" target="_blank" rel="noopener">CV ↓</a><a class="hide-m" href="{SITE['linkedin']}" target="_blank" rel="noopener">LinkedIn ↗</a><button type="button" class="write" popovertarget="chat">{x['write']}</button><a href="{other}">{x['other']}</a></nav></div>
 <h1>{x['hello']}</h1>
 <p>{LEAD[lang]}</p>
 </header>
 <main class="doors">{doors}</main>
 {pages}
+{chat(lang, pre)}
 <script>
 addEventListener("touchstart", () => {{}}, {{ passive: true }});  // así :active inclina la carita en iPhone
-addEventListener("keydown", e => {{ if (e.key === "Escape" && location.hash.length > 2) location.hash = "_"; }});
+addEventListener("keydown", e => {{ if (e.key === "Escape" && !document.querySelector("#chat:popover-open") && location.hash.length > 2) location.hash = "_"; }});
 addEventListener("hashchange", () => document.querySelector(".page:target .page-in")?.focus({{ preventScroll: true }}));
 </script>"""
     canonical = "es/" if es else ""

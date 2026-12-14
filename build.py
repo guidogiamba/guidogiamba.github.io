@@ -70,15 +70,49 @@ def header(lang, depth, alt_href, home):
 </div><nav class="subnav wrap" aria-label="Secciones">{links}</nav></header>"""
 
 
+def chat(lang, pre):
+    """Mini conversación con el mail. Reemplaza los mailto: no abre ninguna app ni pestaña."""
+    es = lang == "es"
+    x = lambda en, sp: sp if es else en
+    return f"""<div id="chat" class="chat" popover aria-label="{x('Contact', 'Contacto')}">
+<div class="chat-h"><img src="{pre}assets/face-line.png" alt=""><b>Guido</b><button type="button" popovertarget="chat" popovertargetaction="hide" aria-label="{x('Close', 'Cerrar')}">✕</button></div>
+<p class="msg">{x("Want to talk?", "¿Querés que hablemos?")}</p>
+<p class="msg">{x("Email me at", "Mandame un correo a")}<b class="mail">{SITE['email']}</b></p>
+<button type="button" class="copy" data-done="{x('Copied ✓', 'Copiado ✓')}">{x("Copy email", "Copiar mail")}</button>
+</div>
+<script>
+(() => {{
+  const c = document.getElementById("chat"), copy = c.querySelector(".copy"), label = copy.textContent;
+  let from;
+  // El chat sale de donde se tocó: debajo del botón, o arriba si no entra.
+  document.addEventListener("click", e => {{ const b = e.target.closest('[popovertarget="chat"]'); if (b && !c.contains(b)) from = b; }}, true);
+  c.addEventListener("toggle", e => {{
+    if (e.newState !== "open" || !from) return;
+    copy.textContent = label;
+    const r = from.getBoundingClientRect(), w = c.offsetWidth, h = c.offsetHeight;
+    const below = r.bottom + 10 + h < innerHeight;
+    c.style.left = Math.max(12, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 12)) + "px";
+    c.style.top = Math.max(12, below ? r.bottom + 10 : r.top - h - 10) + "px";
+  }});
+  copy.addEventListener("click", () => {{
+    const mail = c.querySelector(".mail");
+    // Si el navegador no deja copiar, queda el mail seleccionado.
+    navigator.clipboard.writeText(mail.textContent).then(() => copy.textContent = copy.dataset.done, () => getSelection().selectAllChildren(mail));
+  }});
+}})();
+</script>"""
+
+
 def footer(lang):
     t = UI[lang]
     write = "Write to me" if lang == "en" else "Escribime"
     mail = SITE["email"]
     return f"""<footer id="contact" class="pop-foot"><div class="wrap">
-<div class="pf-cta"><p>{write}</p><a class="pf-mail" href="mailto:{mail}">{mail}</a>
+<div class="pf-cta"><p>{write}</p><button type="button" class="pf-mail" popovertarget="chat">{mail}</button>
 <div class="pf-links"><a href="{SITE['linkedin']}" target="_blank" rel="noopener">LinkedIn ↗</a><a href="/assets/cv/Guido-Giambartolomei-CV-{lang.upper()}.pdf" target="_blank" rel="noopener">{t['cv']} ↓</a></div></div>
 <div class="pf-bottom"><span>© 2026 Guido Giambartolomei</span><span>{t["footer"]}</span></div>
-</div></footer>"""
+</div></footer>
+{chat(lang, "/")}"""
 
 
 def meta_line(c):
