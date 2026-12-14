@@ -89,7 +89,7 @@ body.doorsite{background:#F6F5F1;height:100vh;height:100dvh;display:flex;flex-di
 .page-in{flex:1}.page-in>*{max-width:1080px;margin-left:auto;margin-right:auto}
 @media (max-width:860px){
  .doorsite .face{width:52px;height:60px}
- .links-b{gap:16px;font-size:14px}.links-b .hide-m,.who-b span{display:none}
+ .links-b{gap:16px;font-size:14px}.links-b .hide-m,.who-b span:not(.face){display:none}
  .doors{flex-direction:column}
  .door{flex-direction:row-reverse;align-items:center;padding:8px 20px}
  .lab{flex:1}.lab b{font-size:23px}.lab small{font-size:13px}
