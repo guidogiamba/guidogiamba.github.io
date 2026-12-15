@@ -147,7 +147,7 @@ WRITING = {
         {"outlet": "Revista 421", "years": "2026 – present|2026 – presente",
          "desc": "Articles on video games and culture.|Notas sobre videojuegos y cultura.",
          "links": [("GTA VI: keys of a launch that is already history (co-written with Julio Alonso)|GTA VI: claves de un lanzamiento que ya es historia (con Julio Alonso)", "https://www.421.news/en/gta-vi-keys-of-a-launch-that-is-already-history/|https://www.421.news/es/gta-vi-claves-de-un-lanzamiento-que-ya-es-historia/"),
-                   ("All my articles|Todas mis notas", "https://www.421.news/author/guido-giambartolomei/")]},
+                   ("All my articles|Todas mis notas", "https://www.421.news/author/guidogiamba/")]},
         {"outlet": "Revista Anfibia", "years": "2020|2020",
          "desc": "Long-form piece on Argentina's top streamer and the Twitch scene.|Crónica larga sobre el streamer más grande de Argentina y la escena de Twitch.",
          "links": [("Coscu, el Señor Twitch", "https://www.revistaanfibia.com/coscu-el-senor-twitch/")]},
