@@ -24,7 +24,6 @@ TEXT = {
            "intro": "A UX researcher who also designs. I study how people understand and decide, and I build the flows that answer to that."},
 }
 
-ROLE = {"es": "UX researcher y diseñador · Buenos Aires", "en": "UX researcher and designer · Buenos Aires"}
 LEAD = {"es": "Research, diseño y escritura para productos digitales.",
         "en": "Research, design and writing for digital products."}
 
@@ -62,10 +61,10 @@ BASE_CSS = """
 DOORS_CSS = """
 .doorsite h1,.doorsite h2{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
 body.doorsite{background:#F6F5F1;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
-.top-b{padding:clamp(16px,3vh,30px) clamp(20px,4vw,48px) clamp(18px,3.5vh,36px)}
+.top-b{padding:clamp(12px,2.2vh,20px) clamp(20px,4vw,48px) clamp(18px,3.5vh,36px)}
 .top-row{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:15px}
 .who-b{display:flex;gap:14px;align-items:center}
-.face{flex:none;width:68px;height:78px;display:block}
+.face{flex:none;width:32px;height:37px;display:block}
 .face img{width:100%;height:100%;object-fit:contain;transform-origin:50% 80%;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
 .face:hover img,.face:active img{transform:rotate(-10deg)}
 .links-b .write{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}.links-b .write:hover{text-decoration:underline}
@@ -90,8 +89,8 @@ body.doorsite{background:#F6F5F1;height:100vh;height:100dvh;display:flex;flex-di
 .sheet-bar .x{gap:6px;border-color:currentColor}.sheet-bar .x:hover{background:#fff;color:#14140F}
 .page-in{flex:1}.page-in>*{max-width:1080px;margin-left:auto;margin-right:auto}
 @media (max-width:860px){
- .doorsite .face{width:52px;height:60px}
- .links-b{flex-wrap:wrap;justify-content:flex-end;gap:4px 14px;font-size:14px}.links-b>*{min-height:28px;display:flex;align-items:center}.who-b span:not(.face){display:none}
+ .doorsite .face{width:28px;height:32px}
+ .links-b{flex-wrap:wrap;justify-content:flex-end;gap:4px 14px;font-size:14px}.links-b>*{min-height:28px;display:flex;align-items:center}
  .doors{flex-direction:column}
  .door{flex-direction:row-reverse;align-items:center;padding:8px 20px}
  .lab{flex:1}.lab b{font-size:23px}.lab small{font-size:13px}
@@ -108,7 +107,7 @@ body.doorsite{background:#F6F5F1;height:100vh;height:100dvh;display:flex;flex-di
  .doors{flex:1 0 auto;min-height:auto}.door{min-height:170px}
 }
 @media (max-width:860px){.door{flex-shrink:0;flex-basis:auto;min-height:76px}}
-@media (max-width:340px){.doorsite .face{width:40px;height:46px}.links-b{column-gap:9px;font-size:13px}.tab-b{font-size:10.5px}}
+@media (max-width:340px){.doorsite .face{width:26px;height:30px}.links-b{column-gap:9px;font-size:13px}.tab-b{font-size:10.5px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 """
 
@@ -180,7 +179,7 @@ def home(lang):
                   f'<div class="page-in" tabindex="-1"><h2 id="h-{key}">{name}</h2>{BODIES[key](lang, pre)}</div></section>')
     body = f"""<style>{BASE_CSS}{DOORS_CSS}</style>
 <header class="top-b">
-<div class="top-row"><div class="who-b"><span class="face"><img src="{pre}assets/face-line.png" alt=""></span><span>{ROLE[lang]}</span></div>
+<div class="top-row"><span class="face"><img src="{pre}assets/face-line.png" alt=""></span>
 <nav class="links-b"><a href="{cv}" target="_blank" rel="noopener">CV ↓</a><a href="{SITE['linkedin']}" target="_blank" rel="noopener">LinkedIn ↗</a><button type="button" class="write" popovertarget="chat">{x['write']}</button><a href="{other}">{x['other']}</a></nav></div>
 <h1>{x['hello']}</h1>
 <p>{LEAD[lang]}</p>
