@@ -101,6 +101,7 @@ body.doorsite{background:#F6F5F1;height:100vh;height:100dvh;display:flex;flex-di
  .tab-b{min-width:0;height:40px;padding:0 2px;font-size:11.5px;line-height:1.1;text-align:center;border-radius:12px}
  .x-t{display:none}.sheet-bar .x{min-width:36px;min-height:40px;padding:0;border-radius:12px}
 }
+.page .acad .pdf{display:inline-block;margin:6px 16px 0 0;padding:6px 0;color:#A8321A;font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
 /* pantallas angostas o bajas (celular apaisado): las puertas no se aplastan, la portada scrollea */
 @media (max-width:860px),(max-height:560px){
  body.doorsite{height:auto;min-height:100vh;min-height:100dvh;overflow:visible}
@@ -137,7 +138,9 @@ def writing(lang, pre):
                         for l, u in w["links"] if "421.news/author" in u)
         cols += (f'<div class="col"><p class="eyebrow">{pick(w["years"], lang)}</p><h3>{w["outlet"]}</h3>'
                  f'<p>{pick(w["desc"], lang)}</p>{"<ul class=links>" + links + "</ul>" if links else ""}</div>')
-    acad = "".join(f"<li>{pick(a, lang)}</li>" for a, _ in WRITING["academic"])
+    acad = "".join(
+        f"<li>{pick(a, lang)}" + "".join(f' <a class="pdf" href="{pre}{u}" target="_blank" rel="noopener">{pick(l, lang)} ↓</a>' for l, u in (links or [])) + "</li>"
+        for a, links in WRITING["academic"])
     return (f'<div class="notes"><div class="pieces">{feat}</div><h3 class="mini-h">{TEXT[lang]["columns"]}</h3><div class="cols">{cols}</div>'
             f'<h3 class="mini-h">{t["academic"]}</h3><ul class="acad">{acad}</ul></div>{blog_home(lang)}')
 
