@@ -159,7 +159,8 @@ WRITING = {
          "links": []},
     ],
     "academic": [
-        ("“Sub-videogames as new games” (2025). Paper presented at the International Communication Association (ICA) conference.|“Sub-videogames as new games” (2025). Paper presentado en el congreso de la International Communication Association (ICA).", None),
+        ("“Sub-videogames as new games” (2025). Presented at the International Communication Association (ICA) virtual pre-conference “Media and Communication in Global Latinidades”, June 2025.|“Sub-videogames as new games” (2025). Presentado en la pre-conferencia virtual de la International Communication Association (ICA) “Media and Communication in Global Latinidades”, junio de 2025.",
+         [("Paper (PDF, English)|Paper (PDF, en inglés)", "assets/papers/sub-videogame-re-ludification-ica-2025.pdf"), ("Slides (PDF)|Diapositivas (PDF)", "assets/papers/sub-videogames-ica-2025-slides.pdf")]),
         ("“Speedruns como meta-videojuegos” (2020). Essay on speedrunning communities, Ludorama.|“Speedruns como meta-videojuegos” (2020). Ensayo sobre las comunidades de speedrunning, Ludorama.", None),
         ("“Hacia una algoritmización de los sentimientos” (2016). Talk at the Congreso Internacional de Humanidades Digitales, Buenos Aires.|“Hacia una algoritmización de los sentimientos” (2016). Ponencia en el Congreso Internacional de Humanidades Digitales, Buenos Aires.", None),
     ],
