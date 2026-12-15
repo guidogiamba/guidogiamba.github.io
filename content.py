@@ -18,7 +18,7 @@ UI = {
         "hero_facts": "Based in Buenos Aires, open to remote or hybrid. 7+ years in research, content and UX design: 30 studies and 40+ interviews with real users.",
         "hero_h": "Hi, I'm Guido Giambartolomei",
         "hero_role": "UX researcher who also designs",
-        "hero_sub": "I find out how people understand and decide inside a product, then shape the flows that respond to it.",
+        "hero_sub": "Research, design and writing for digital products.",
         "hero_p": [
             "I've worked on fintech and games at <b>itti (ueno bank)</b> and <b>Etermax (Trivia Crack, Word Crack)</b>, running mixed-methods research and turning it into flows, content and product decisions.",
         ],
@@ -58,7 +58,7 @@ UI = {
         "hero_facts": "Vivo en Buenos Aires y trabajo remoto o híbrido. +7 años de research, contenido y diseño UX: 30 estudios y +40 entrevistas con usuarios reales.",
         "hero_h": "Hola, soy Guido Giambartolomei",
         "hero_role": "UX researcher que también diseña",
-        "hero_sub": "Investigo cómo las personas entienden y deciden dentro de un producto, y diseño los flujos que responden a eso.",
+        "hero_sub": "Research, diseño y escritura para productos digitales.",
         "hero_p": [
             "Trabajé en fintech y videojuegos en <b>itti (ueno bank)</b> y <b>Etermax (Preguntados, Word Crack)</b>, con investigación de métodos mixtos que se convierte en flujos, contenido y decisiones de producto.",
         ],
