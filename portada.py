@@ -25,8 +25,8 @@ TEXT = {
 }
 
 ROLE = {"es": "UX researcher y diseñador · Buenos Aires", "en": "UX researcher and designer · Buenos Aires"}
-LEAD = {"es": "Investigo cómo las personas entienden y deciden dentro de un producto, y diseño los flujos que responden a eso.",
-        "en": "I study how people understand and decide inside a product, and I design the flows that answer to that."}
+LEAD = {"es": "Research, diseño y escritura para productos digitales.",
+        "en": "Research, design and writing for digital products."}
 
 BASE_CSS = """
 :root{--bg:#fff;--surface:#F7F7F9;--ink:#14140F;--muted:#55545C;--line:#E1E3E8;--accent:#4A5FB5;--accent-soft:#E8EBF8;--on-accent:#fff;color-scheme:light}
